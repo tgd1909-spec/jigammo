@@ -443,29 +443,40 @@
         }
 
         /* =========================================
-           6. 공통 푸터
+           6. 공통 푸터 (픽셀 단위 완전 통일)
            ========================================= */
         footer {
             margin-top: 60px;
             border-top: 1px solid #FFE8D6;
-            padding: 40px 20px;
+            padding: 36px 20px 44px;
             text-align: center;
-            color: #888888;
-            font-size: 15px;
+            background-color: #FDFBF7;
+            font-family: 'Gowun Dodum', sans-serif;
         }
 
         .footer-cafe-link {
             display: inline-block;
-            margin-bottom: 12px;
+            background-color: #FFE8D6;
             color: #D35400;
-            font-weight: bold;
+            font-size: 15px;
+            font-weight: 700;
             text-decoration: none;
-            transition: color 0.2s;
+            padding: 10px 22px;
+            border-radius: 999px;
+            margin-bottom: 16px;
+            transition: background-color 0.2s, transform 0.2s;
         }
 
         .footer-cafe-link:hover {
-            color: #FF9F1C;
-            text-decoration: underline;
+            background-color: #FFD166;
+            transform: translateY(-2px);
+        }
+
+        .footer-copy {
+            margin: 0;
+            color: #888888;
+            font-size: 14px;
+            line-height: 1.5;
         }
 
         /* =========================================
@@ -582,12 +593,8 @@
 
     <!-- ================= 공통 푸터 시작 ================= -->
     <footer>
-        <div>
-            <a href="https://cafe.naver.com/gamsamos2" class="footer-cafe-link" target="_blank" rel="noopener noreferrer">
-                지감모 공식 네이버 카페 (활동 후기 · 회의록)
-            </a>
-        </div>
-        © 2026 지감모 (부산 감천2동 봉사단체). All rights reserved.
+        <a href="https://cafe.naver.com/gamsamos2" target="_blank" rel="noopener noreferrer" class="footer-cafe-link">☕ 지감모 공식 네이버 카페 (활동 후기 · 회의록)</a>
+        <p class="footer-copy">© 2026 지감모 (부산 감천2동 봉사단체). All rights reserved.</p>
     </footer>
     <!-- ================= 공통 푸터 끝 ================= -->
 
@@ -670,8 +677,8 @@
             {
                 category: "이웃 나눔",
                 date: "2026.03.03",
-                title: "정월대보름 부럼간식세트 전달 (사하구종합사회복지관)",
-                summary: "한 해의 건강과 평안을 기원하며 사하구종합사회복지관에 부럼간식세트를 전달했습니다.",
+                title: "정월대보름 부럼간식세트 전달 (사하사회복지관)",
+                summary: "한 해의 건강과 평안을 기원하며 사하사회복지관에 부럼간식세트를 전달했습니다.",
                 content: "2026년 3월 3일 정월대보름을 맞아 회원들이 직접 포장한 부럼간식세트를 사하구종합사회복지관에 전달하고 어르신들께 나누어 드렸습니다.\n\n작은 정성이지만 이웃들에게 따뜻한 온기로 전해지길 바랍니다.",
                 images: [
                     "20260303_정월대보름_부럼간식세트 기부 (3).jpg",
