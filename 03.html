@@ -472,7 +472,7 @@
 
             <div class="account-box">
                 <div class="account-info">
-                    <span class="account-label">카카오뱅크 · 지감모 모임통장</span>
+                    <span class="account-label">지감모 모임통장</span>
                     <span class="account-number">79422284328</span>
                 </div>
                 <button type="button" class="copy-btn" onclick="copyAccount()">계좌번호 복사</button>
@@ -521,7 +521,7 @@
         let toastTimer;
 
         function copyAccount() {
-            const accountNumber = "79422284328";
+    const accountNumber = "카카오뱅크 7942 228 4328";
 
             if (navigator.clipboard && window.isSecureContext) {
                 navigator.clipboard.writeText(accountNumber)
