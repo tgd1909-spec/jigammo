@@ -364,6 +364,27 @@
             font-size: 15px;
         }
 
+        .footer-cafe-wrap {
+            margin-bottom: 14px;
+        }
+
+        .footer-cafe-link {
+            display: inline-block;
+            padding: 8px 18px;
+            border-radius: 20px;
+            background-color: #FFE8D6;
+            color: #D35400;
+            font-size: 15px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .footer-cafe-link:hover {
+            background-color: #FF9F1C;
+            color: #FFFFFF;
+        }
+
         footer p {
             margin: 0;
         }
@@ -445,6 +466,11 @@
 
             .notice-list {
                 font-size: 16px;
+            }
+
+            .footer-cafe-link {
+                font-size: 14px;
+                padding: 7px 14px;
             }
         }
     </style>
@@ -534,7 +560,7 @@
             <h3>🧡 감천2동 주민 여러분을 환영합니다!</h3>
             <p>지감모는 우리 마을을 사랑하는 분들의 참여를 기다리고 있습니다.</p>
             <ul class="notice-list">
-                <li><strong>가입 자격:</strong> 감천2동 거주자 (만 20세 ~ 70세 이하)</li>
+                <li><strong>가입 자격:</strong> 감천2동 거주자 (만 20세 이상)</li>
                 <li><strong>회원 의무:</strong> 연 3회 이상 활동 참여 및 회칙 준수</li>
                 <li><strong>월 회비:</strong> 5,000원 (회계 투명성 보장)</li>
             </ul>
@@ -544,6 +570,9 @@
 
     <!-- 공통 하단 푸터 -->
     <footer>
+        <div class="footer-cafe-wrap">
+            <a href="https://cafe.naver.com/gamsamos2" class="footer-cafe-link" target="_blank" rel="noopener noreferrer">지감모 공식 네이버 카페 (활동 후기 · 회의록)</a>
+        </div>
         <p>© 2026 지감모 (부산 감천2동 봉사단체). All rights reserved.</p>
     </footer>
 
