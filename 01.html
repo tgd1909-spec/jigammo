@@ -33,6 +33,11 @@
             word-break: keep-all;
         }
 
+        strong {
+            font-weight: 700;
+            color: #111111;
+        }
+
         header {
             position: sticky;
             top: 0;
@@ -109,12 +114,12 @@
             box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
         }
 
-        /* 상단 대표 이미지 영역 (깨짐 방지 처리) */
+        /* 상단 대표 이미지 영역 (16:10 비율 및 인물 얼굴 잘림 방지) */
         .intro-image-wrap {
             width: 100%;
-            height: 380px;
+            aspect-ratio: 16 / 10;
             background-color: #FFE8D6;
-            border-radius: 14px;
+            border-radius: 16px;
             margin-bottom: 44px;
             overflow: hidden;
             position: relative;
@@ -125,8 +130,10 @@
 
         .intro-image-wrap img {
             width: 100%;
-            height: 100%;
+            aspect-ratio: 16 / 10;
             object-fit: cover;
+            object-position: center 20%;
+            border-radius: 16px;
             display: block;
         }
 
@@ -142,7 +149,7 @@
             width: 100%;
             height: 100%;
             border: 2px dashed #FF9F1C;
-            border-radius: 14px;
+            border-radius: 16px;
         }
 
         .image-placeholder .placeholder-icon {
@@ -236,7 +243,8 @@
             text-align: center;
         }
 
-        .value-box strong {
+        /* 카드 제목용 strong만 오렌지색으로 유지 */
+        .value-box > strong {
             color: #D35400;
             font-size: 19px;
             display: block;
@@ -296,8 +304,12 @@
                 padding: 28px 20px;
             }
 
+            .intro-image-wrap,
+            .intro-image-wrap img {
+                aspect-ratio: 4 / 3;
+            }
+
             .intro-image-wrap {
-                height: 220px;
                 margin-bottom: 32px;
             }
 
@@ -344,15 +356,10 @@
     <main class="main-container">
         <div class="content-box">
             
-            <!-- 
-                [대표 사진 교체 방법]
-                나중에 실제 사진을 깃허브 저장소에 올리신 뒤,
-                아래 src="intro.jpg" 부분을 올린 파일명(예: gamcheon.jpg)으로만 바꿔주세요.
-                파일이 없을 때는 깨진 아이콘 대신 따뜻한 안내 화면이 자동으로 표시됩니다.
-            -->
+            <!-- 상단 대표 이미지 (깃허브 저장소에 intro.jpg 업로드 시 자동 표시) -->
             <div class="intro-image-wrap">
                 <img src="intro.jpg"
-                     alt="감천2동 이웃들 모습"
+                     alt="감천2동 이웃들과 함께하는 지감모"
                      onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                 <div class="image-placeholder">
                     <div class="placeholder-icon">🌻</div>
@@ -365,32 +372,32 @@
             <p class="subtitle">지성이면 감천, 마음이 모이는 곳</p>
 
             <h2>우리의 설립 목적</h2>
-            <p>지감모는 감천2동의 환경 개선, 공동체 활성화, 문화유산 보존, 주민 소통 및 봉사활동을 통해 살기 좋은 감천을 만드는 것을 목적으로 모였습니다. 오직 감천2동 주민들이 주인공이 되어, 우리가 매일 걷고 숨 쉬는 동네를 직접 가꾸어 나갑니다.</p>
+            <p>지감모는 감천2동의 <strong>환경 개선, 공동체 활성화, 문화유산 보존, 주민 소통 및 봉사활동</strong>을 통해 <strong>살기 좋은 감천을 만드는 것</strong>을 목적으로 모였습니다. 오직 <strong>감천2동 주민들이 주인공</strong>이 되어, 우리가 매일 걷고 숨 쉬는 동네를 직접 가꾸어 나갑니다.</p>
 
             <h2>우리가 하는 일</h2>
             <p>살기 좋은 감천을 만들기 위해 우리는 다음과 같은 활동을 활발히 수행합니다.</p>
             <ul class="activity-list">
-                <li>마을 정화 및 환경 개선 활동</li>
-                <li>지역 주민 대상 봉사 및 돌봄 활동</li>
-                <li>감천의 역사·문화 보존과 홍보</li>
-                <li>주민 간 교류 행사 및 워크숍</li>
-                <li>지역 사회를 위한 일자리 창출 및 자립 지원 활동</li>
-                <li>감천2동 발전을 위한 제안 및 연계 활동</li>
+                <li><strong>마을 정화</strong> 및 <strong>환경 개선</strong> 활동</li>
+                <li>지역 주민 대상 <strong>봉사 및 돌봄</strong> 활동</li>
+                <li>감천의 <strong>역사·문화 보존</strong>과 홍보</li>
+                <li>주민 간 <strong>교류 행사</strong> 및 워크숍</li>
+                <li>지역 사회를 위한 <strong>일자리 창출</strong> 및 <strong>자립 지원</strong> 활동</li>
+                <li>감천2동 발전을 위한 <strong>제안 및 연계</strong> 활동</li>
             </ul>
 
             <h2>우리의 핵심 가치</h2>
             <div class="values-container">
                 <div class="value-box">
                     <strong>1. 따뜻한 이웃 사랑</strong>
-                    <p>가장 가까운 곳에 있는 우리 동네 이웃을 먼저 돌아보고 진심으로 아낍니다.</p>
+                    <p>가장 가까운 곳에 있는 <strong>우리 동네 이웃</strong>을 먼저 돌아보고 <strong>진심</strong>으로 아낍니다.</p>
                 </div>
                 <div class="value-box">
                     <strong>2. 자발적인 참여</strong>
-                    <p>누가 시켜서가 아닌, 감천2동 주민들의 자발적이고 순수한 마음으로 움직입니다.</p>
+                    <p>누가 시켜서가 아닌, 감천2동 주민들의 <strong>자발적이고 순수한 마음</strong>으로 움직입니다.</p>
                 </div>
                 <div class="value-box">
                     <strong>3. 함께하는 연대</strong>
-                    <p>혼자서는 할 수 없는 일도, 우리가 손을 맞잡고 함께하면 반드시 해낼 수 있습니다.</p>
+                    <p>혼자서는 할 수 없는 일도, 우리가 <strong>손을 맞잡고 함께</strong>하면 반드시 해낼 수 있습니다.</p>
                 </div>
             </div>
         </div>
