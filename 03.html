@@ -3,15 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>지감모 - 참여 및 후원 안내</title>
-
-    <!-- 구글 폰트 '고운돋움' -->
+    <title>참여 및 후원 안내 - 지감모</title>
+    
+    <!-- 고운돋움 폰트 -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap" rel="stylesheet">
-
+    
     <style>
-        /* 1. 기본 설정 및 헤더 픽셀 단위 고정 규칙 */
+        /* ========================================= */
+        /* 1. 기본 및 공통 헤더 고정 규칙 */
+        /* ========================================= */
         html {
             overflow-y: scroll; /* 스크롤바 유무에 따른 좌우 흔들림 방지 */
         }
@@ -22,20 +24,27 @@
 
         body {
             background-color: #FDFBF7;
-            margin: 0;
             font-family: 'Gowun Dodum', sans-serif;
+            margin: 0;
+            padding: 0;
             color: #333333;
-            line-height: 1.6;
+            font-size: 17px;
+            line-height: 1.75;
+            word-break: keep-all;
         }
 
-        /* 2. 공통 상단 헤더 (전 페이지 100% 통일 규격) */
+        strong {
+            font-weight: 700;
+            color: #111111;
+        }
+
         header {
             position: sticky;
             top: 0;
             z-index: 1000;
             width: 100%;
             background-color: #FFD166;
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
             font-family: 'Gowun Dodum', sans-serif;
         }
 
@@ -88,97 +97,146 @@
             border-bottom: 3px solid #D35400;
         }
 
-        /* 3. 메인 콘텐츠 영역 */
-        .container {
+        /* ========================================= */
+        /* 2. 메인 콘텐츠 레이아웃 */
+        /* ========================================= */
+        .main-container {
             max-width: 1000px;
-            width: calc(100% - 40px);
-            margin: 40px auto;
-            padding: 40px;
+            width: 100%;
+            margin: 40px auto 0;
+            padding: 0 20px;
+        }
+
+        .content-box {
             background-color: #FFFFFF;
             border-radius: 16px;
+            padding: 48px;
             box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-            border-top: 6px solid #FF9F1C;
         }
 
         h1 {
-            text-align: center;
             color: #D35400;
-            margin: 0 0 12px 0;
+            text-align: center;
+            margin: 0 0 10px;
             font-size: 32px;
-            font-weight: bold;
+            line-height: 1.4;
         }
 
-        .page-subtitle {
+        /* 부제목 아래 28px 여백 후 바로 가입 조건 카드 연결 */
+        .subtitle {
             text-align: center;
             color: #666666;
-            font-size: 17px;
-            margin: 0 0 32px 0;
-            word-break: keep-all;
+            margin: 0 0 28px;
+            font-size: 18px;
         }
 
-        .hero-image {
-            width: 100%;
-            height: 360px;
-            border-radius: 12px;
-            margin-bottom: 32px;
-            object-fit: cover;
-            display: block;
-            background-color: #FFE8D6;
+        /* 안내 카드 공통 스타일 */
+        .info-card {
+            background-color: #FDFBF7;
+            border: 1px solid #FFE8D6;
+            border-radius: 14px;
+            padding: 32px;
+            margin-bottom: 28px;
         }
 
-        /* 4. 안내 박스 */
-        .info-box {
-            background-color: #FFE8D6;
-            border-left: 5px solid #FF9F1C;
-            padding: 26px 28px;
-            margin-bottom: 24px;
-            border-radius: 10px;
-        }
-
-        .info-box h2 {
-            color: #D35400;
-            margin: 0 0 14px 0;
-            font-size: 22px;
-            font-weight: bold;
-        }
-
-        .info-box p {
-            font-size: 17px;
-            line-height: 1.75;
-            margin: 0;
-            word-break: keep-all;
-            color: #333333;
-        }
-
-        .highlight {
-            color: #D35400;
-            font-weight: bold;
-        }
-
-        /* 후원 원칙 리스트 */
-        .principle-list {
-            margin: 14px 0 0 0;
-            padding-left: 20px;
-            font-size: 17px;
-            line-height: 1.75;
-            word-break: keep-all;
-        }
-
-        .principle-list li {
-            margin-bottom: 8px;
-        }
-
-        .principle-list li:last-child {
+        .info-card:last-child {
             margin-bottom: 0;
         }
 
-        /* 계좌번호 및 복사 버튼 영역 */
+        .info-card h2 {
+            color: #D35400;
+            font-size: 22px;
+            margin: 0 0 18px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #FFD166;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .info-card p {
+            margin: 0 0 12px;
+            font-size: 17px;
+            line-height: 1.75;
+            color: #333333;
+        }
+
+        .info-card p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* 목록 스타일 */
+        .check-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .check-list li {
+            position: relative;
+            padding-left: 26px;
+            margin-bottom: 10px;
+            font-size: 17px;
+            line-height: 1.75;
+        }
+
+        .check-list li:last-child {
+            margin-bottom: 0;
+        }
+
+        .check-list li::before {
+            content: '✔';
+            color: #FF9F1C;
+            position: absolute;
+            left: 0;
+            top: 0;
+            font-weight: bold;
+        }
+
+        /* 회비 안내 2단 박스 */
+        .dues-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+            margin-top: 16px;
+        }
+
+        .dues-item {
+            background-color: #FFE8D6;
+            border-radius: 12px;
+            padding: 24px 20px;
+            text-align: center;
+            border-top: 5px solid #FF9F1C;
+        }
+
+        .dues-label {
+            display: block;
+            font-size: 16px;
+            color: #555555;
+            margin-bottom: 8px;
+        }
+
+        .dues-price {
+            display: block;
+            font-size: 26px;
+            font-weight: 700;
+            color: #D35400;
+            margin-bottom: 6px;
+        }
+
+        .dues-note {
+            display: block;
+            font-size: 15px;
+            color: #555555;
+        }
+
+        /* 계좌번호 안내 및 복사 버튼 */
         .account-box {
             background-color: #FFFFFF;
-            padding: 18px 22px;
-            margin-top: 20px;
-            border-radius: 10px;
             border: 2px dashed #FF9F1C;
+            border-radius: 12px;
+            padding: 24px;
+            margin-top: 18px;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -192,14 +250,14 @@
             gap: 4px;
         }
 
-        .account-label {
+        .bank-name {
             font-size: 15px;
             color: #666666;
         }
 
         .account-number {
-            font-size: 21px;
-            font-weight: bold;
+            font-size: 24px;
+            font-weight: 700;
             color: #D35400;
             letter-spacing: 0.5px;
         }
@@ -208,11 +266,11 @@
             background-color: #FF9F1C;
             color: #FFFFFF;
             border: none;
-            border-radius: 8px;
-            padding: 12px 20px;
+            border-radius: 10px;
+            padding: 12px 22px;
             font-family: 'Gowun Dodum', sans-serif;
             font-size: 16px;
-            font-weight: bold;
+            font-weight: 700;
             cursor: pointer;
             transition: background-color 0.2s ease, transform 0.1s ease;
             white-space: nowrap;
@@ -223,67 +281,57 @@
         }
 
         .copy-btn:active {
-            transform: scale(0.97);
+            transform: scale(0.98);
         }
 
-        /* 5. 하단 가입·후원 문의 박스 */
+        /* 문의 안내 박스 */
         .inquiry-box {
-            background-color: #FDFBF7;
-            border: 2px solid #FFD166;
-            border-radius: 12px;
-            padding: 30px 24px;
-            margin-top: 36px;
+            background-color: #FFE8D6;
+            border-radius: 14px;
+            padding: 28px;
             text-align: center;
+            margin-top: 28px;
         }
 
         .inquiry-box h2 {
             color: #D35400;
-            font-size: 22px;
-            margin: 0 0 10px 0;
+            font-size: 21px;
+            margin: 0 0 10px;
         }
 
         .inquiry-box p {
-            font-size: 17px;
-            line-height: 1.7;
-            color: #444444;
-            margin: 0 0 22px 0;
-            word-break: keep-all;
+            margin: 0;
+            font-size: 16px;
+            color: #333333;
         }
 
-        .inquiry-actions {
-            display: flex;
-            justify-content: center;
-            gap: 14px;
-            flex-wrap: wrap;
-        }
-
-        .inquiry-btn {
-            display: inline-block;
-            background-color: #FF9F1C;
+        /* 복사 완료 토스트 알림 */
+        .toast {
+            position: fixed;
+            bottom: 32px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background-color: #333333;
             color: #FFFFFF;
-            text-decoration: none;
-            font-size: 17px;
-            font-weight: bold;
-            padding: 13px 26px;
-            border-radius: 8px;
-            transition: background-color 0.2s ease;
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-size: 15px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+            z-index: 2000;
+            white-space: nowrap;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
         }
 
-        .inquiry-btn:hover {
-            background-color: #D35400;
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
         }
 
-        .inquiry-btn.secondary {
-            background-color: #FFFFFF;
-            color: #D35400;
-            border: 2px solid #FF9F1C;
-        }
-
-        .inquiry-btn.secondary:hover {
-            background-color: #FFE8D6;
-        }
-
-        /* 6. 공통 푸터 */
+        /* ========================================= */
+        /* 3. 공통 푸터 */
+        /* ========================================= */
         footer {
             margin-top: 60px;
             border-top: 1px solid #FFE8D6;
@@ -293,34 +341,14 @@
             font-size: 15px;
         }
 
-        /* 7. 토스트 알림 (복사 완료 메시지) */
-        .toast {
-            position: fixed;
-            bottom: 32px;
-            left: 50%;
-            transform: translateX(-50%) translateY(20px);
-            background-color: #333333;
-            color: #FFFFFF;
-            padding: 14px 26px;
-            border-radius: 50px;
-            font-size: 16px;
-            font-weight: bold;
-            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
-            opacity: 0;
-            visibility: hidden;
-            transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
-            z-index: 2000;
-            white-space: nowrap;
-        }
-
-        .toast.show {
-            opacity: 1;
-            visibility: visible;
-            transform: translateX(-50%) translateY(0);
-        }
-
-        /* 8. 모바일 반응형 */
+        /* ========================================= */
+        /* 4. 모바일 반응형 (768px 이하) */
+        /* ========================================= */
         @media (max-width: 768px) {
+            body {
+                font-size: 16px;
+            }
+
             .header-inner {
                 height: 60px;
                 padding: 0 16px;
@@ -338,50 +366,56 @@
                 font-size: 14px;
             }
 
-            .container {
-                width: calc(100% - 24px);
-                margin: 24px auto;
-                padding: 24px 18px;
+            .main-container {
+                margin-top: 24px;
+                padding: 0 16px;
+            }
+
+            .content-box {
+                padding: 28px 20px;
             }
 
             h1 {
                 font-size: 26px;
             }
 
-            .hero-image {
-                height: 220px;
+            .subtitle {
+                font-size: 16px;
+                margin-bottom: 24px;
             }
 
-            .info-box {
-                padding: 20px 18px;
+            .info-card {
+                padding: 24px 18px;
+                margin-bottom: 22px;
             }
 
-            .info-box h2 {
+            .info-card h2 {
                 font-size: 20px;
             }
 
-            .info-box p,
-            .principle-list {
+            .info-card p,
+            .check-list li {
                 font-size: 16px;
+            }
+
+            .dues-grid {
+                grid-template-columns: 1fr;
+                gap: 14px;
             }
 
             .account-box {
                 flex-direction: column;
-                align-items: stretch;
-                text-align: center;
-                padding: 16px;
+                align-items: flex-start;
+                padding: 20px;
             }
 
             .account-number {
-                font-size: 19px;
+                font-size: 21px;
             }
 
             .copy-btn {
                 width: 100%;
-            }
-
-            .inquiry-btn {
-                width: 100%;
+                text-align: center;
             }
         }
     </style>
@@ -392,7 +426,7 @@
     <header>
         <div class="header-inner">
             <a href="index.html" class="logo">지감모</a>
-            <nav>
+            <nav aria-label="주요 메뉴">
                 <a href="01.html">지감모 소개</a>
                 <a href="02.html">활동 내역</a>
                 <a href="03.html" class="active">후원 안내</a>
@@ -401,106 +435,105 @@
     </header>
 
     <!-- 메인 콘텐츠 -->
-    <main class="container">
-        <h1>참여 및 후원 안내</h1>
-        <p class="page-subtitle">감천2동 이웃들의 작은 정성이 모여 더 따뜻한 마을을 만듭니다.</p>
+    <main class="main-container">
+        <div class="content-box">
+            <h1>참여 및 후원 안내</h1>
+            <p class="subtitle">감천2동을 따뜻하게 만드는 작은 정성이 모여 큰 변화를 만듭니다.</p>
 
-        <img src="https://images.unsplash.com/photo-1593113565214-80afcb4a45d7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="따뜻한 마음을 나누는 봉사자들의 손길" class="hero-image">
+            <!-- 1. 가입 조건 -->
+            <section class="info-card">
+                <h2>🤝 가입 조건</h2>
+                <ul class="check-list">
+                    <li><strong>부산 사하구 감천2동 거주자</strong> (만 20세 이상 ~ 70세 이하)</li>
+                    <li>지감모의 설립 취지에 동의하고 <strong>봉사 및 마을 활동에 참여 의지</strong>가 있는 분</li>
+                    <li>함께 어우러져 <strong>연 3회 이상</strong> 단체 활동에 참여하실 수 있는 분</li>
+                </ul>
+            </section>
 
-        <!-- 1. 가입 조건 -->
-        <section class="info-box">
-            <h2>🏡 가입 조건</h2>
-            <p>
-                지감모는 이웃과 함께하는 따뜻한 마을 봉사단체입니다.<br>
-                현재는 <span class="highlight">감천2동 주민분들만 멤버로 가입</span>하실 수 있습니다.
-            </p>
-        </section>
+            <!-- 2. 회비 및 후원 계좌 안내 -->
+            <section class="info-card">
+                <h2>💛 회비 및 후원 계좌 안내</h2>
+                <p>소중한 회비와 후원금은 전액 감천2동 마을 정화, 어르신 돌봄 및 주민 교류 활동에 사용됩니다.</p>
 
-        <!-- 2. 회비 안내 -->
-        <section class="info-box">
-            <h2>💰 회비 안내</h2>
-            <p>
-                누구나 부담 없이 마음을 나눌 수 있도록 회비를 정했습니다.<br>
-                회비는 <span class="highlight">매달 5,000원 (1년에 60,000원)</span>입니다.
-            </p>
-
-            <div class="account-box">
-                <div class="account-info">
-                    <span class="account-label">카카오뱅크 · 지감모 모임통장</span>
-                    <span class="account-number">79422284328</span>
+                <div class="dues-grid">
+                    <div class="dues-item">
+                        <span class="dues-label">매월 정기 회비</span>
+                        <span class="dues-price">월 5,000원</span>
+                        <span class="dues-note">부담 없이 매달 함께하는 마음</span>
+                    </div>
+                    <div class="dues-item">
+                        <span class="dues-label">1년치 일시납 (연납)</span>
+                        <span class="dues-price">연 50,000원</span>
+                        <span class="dues-note">한 번에 납부 시 1만 원 절약</span>
+                    </div>
                 </div>
-                <button type="button" class="copy-btn" onclick="copyAccount()">계좌번호 복사</button>
-            </div>
-        </section>
 
-        <!-- 3. 후원 원칙 -->
-        <section class="info-box">
-            <h2>✨ 후원 원칙</h2>
-            <p>
-                여러분이 정성껏 모아주신 소중한 회비는 <strong class="highlight">매 활동 시 투명하게 사용</strong>됩니다.
-            </p>
-            <ul class="principle-list">
-                <li><strong>전액 마을 봉사 활용:</strong> 모인 회비는 감천2동 이웃을 위한 봉사 물품 및 활동 경비로만 쓰입니다.</li>
-                <li><strong>월 1회 투명한 결산 공개:</strong> <strong class="highlight">물품 구매 영수증과 지출 내역은 매월 말, 한 달에 한 번씩</strong> 깔끔하게 정리하여 <strong class="highlight">'활동 내역' 게시판</strong>을 통해 모든 멤버에게 숨김없이 공유합니다.</li>
-            </ul>
-        </section>
+                <div class="account-box">
+                    <div class="account-info">
+                        <span class="bank-name">카카오뱅크 모임통장 (지감모)</span>
+                        <span class="account-number" id="accountNumber">7942-22-84328</span>
+                    </div>
+                    <button type="button" class="copy-btn" onclick="copyAccount()">계좌번호 복사</button>
+                </div>
+            </section>
 
-        <!-- 4. 가입·후원 문의 -->
-        <section class="inquiry-box">
-            <h2>🤝 지감모와 함께하고 싶으신가요?</h2>
-            <p>
-                감천2동 주민 가입 신청이나 후원 관련 궁금한 점이 있으시면<br>
-                아래 버튼을 통해 언제든 편하게 문의해 주세요.
-            </p>
-            <div class="inquiry-actions">
-                <!-- 오픈채팅 주소가 생기면 href 부분을 실제 주소로 바꿔주세요 -->
-                <a href="https://open.kakao.com/" target="_blank" rel="noopener noreferrer" class="inquiry-btn">카카오톡 오픈채팅 문의</a>
-                <a href="02.html" class="inquiry-btn secondary">지난 활동 내역 보기</a>
-            </div>
-        </section>
+            <!-- 3. 투명한 후원 원칙 -->
+            <section class="info-card">
+                <h2>📋 투명한 운영 및 정산 원칙</h2>
+                <ul class="check-list">
+                    <li><strong>전액 지역 환원:</strong> 모인 기금은 감천2동 환경 개선과 이웃 돌봄 등 공익 목적에만 사용합니다.</li>
+                    <li><strong>투명한 회계 공개:</strong> 매월 영수증 정산 및 분기별 회계 보고를 통해 모든 회원에게 내역을 투명하게 공유합니다.</li>
+                    <li><strong>자율적 참여:</strong> 별도 프로젝트 진행 시 필요한 경우에만 사전 안내 후 자율 분담금을 안내합니다.</li>
+                </ul>
+            </section>
+
+            <!-- 4. 참여 문의 -->
+            <section class="inquiry-box">
+                <h2>🌱 함께하고 싶으신가요?</h2>
+                <p>지감모 가입 및 후원에 궁금한 점이 있으시면 언제든 주변 회원이나 운영진에게 편하게 문의해 주세요.<br>감천2동 이웃 여러분의 따뜻한 참여를 기다립니다.</p>
+            </section>
+        </div>
     </main>
+
+    <!-- 복사 완료 토스트 -->
+    <div id="copyToast" class="toast" role="status" aria-live="polite">
+        계좌번호가 복사되었습니다!
+    </div>
 
     <!-- 공통 하단 푸터 -->
     <footer>
         © 2026 지감모 (부산 감천2동 봉사단체). All rights reserved.
     </footer>
 
-    <!-- 계좌번호 복사 완료 토스트 알림 -->
-    <div id="toast" class="toast" role="status" aria-live="polite">계좌번호가 복사되었습니다!</div>
-
     <script>
-        let toastTimer;
-
         function copyAccount() {
-            const accountNumber = "79422284328";
-
+            const accountText = '79422284328';
             if (navigator.clipboard && window.isSecureContext) {
-                navigator.clipboard.writeText(accountNumber)
-                    .then(showToast)
-                    .catch(fallbackCopy);
+                navigator.clipboard.writeText(accountText).then(showToast).catch(() => fallbackCopy(accountText));
             } else {
-                fallbackCopy();
-            }
-
-            function fallbackCopy() {
-                const tempInput = document.createElement("textarea");
-                tempInput.value = accountNumber;
-                tempInput.style.position = "fixed";
-                tempInput.style.opacity = "0";
-                document.body.appendChild(tempInput);
-                tempInput.select();
-                document.execCommand("copy");
-                document.body.removeChild(tempInput);
-                showToast();
+                fallbackCopy(accountText);
             }
         }
 
+        function fallbackCopy(text) {
+            const tempInput = document.createElement('textarea');
+            tempInput.value = text;
+            tempInput.style.position = 'fixed';
+            tempInput.style.opacity = '0';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast();
+        }
+
+        let toastTimer;
         function showToast() {
-            const toast = document.getElementById("toast");
-            toast.classList.add("show");
+            const toast = document.getElementById('copyToast');
+            toast.classList.add('show');
             clearTimeout(toastTimer);
-            toastTimer = setTimeout(function () {
-                toast.classList.remove("show");
+            toastTimer = setTimeout(() => {
+                toast.classList.remove('show');
             }, 2000);
         }
     </script>
