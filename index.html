@@ -350,43 +350,40 @@
         }
 
         /* =========================================
-           7. 공통 푸터
+           7. 공통 푸터 (모든 페이지 픽셀 단위 완전 통일)
            ========================================= */
         footer {
-            max-width: 1000px;
-            width: 100%;
-            margin: 60px auto 0 auto;
-            padding: 32px 20px;
-            background-color: #FDFBF7;
+            margin-top: 60px;
             border-top: 1px solid #FFE8D6;
+            padding: 36px 20px 44px;
             text-align: center;
-            color: #888888;
-            font-size: 15px;
-        }
-
-        .footer-cafe-wrap {
-            margin-bottom: 14px;
+            background-color: #FDFBF7;
+            font-family: 'Gowun Dodum', sans-serif;
         }
 
         .footer-cafe-link {
             display: inline-block;
-            padding: 8px 18px;
-            border-radius: 20px;
             background-color: #FFE8D6;
             color: #D35400;
             font-size: 15px;
             font-weight: 700;
             text-decoration: none;
-            transition: background-color 0.2s ease, color 0.2s ease;
+            padding: 10px 22px;
+            border-radius: 999px;
+            margin-bottom: 16px;
+            transition: background-color 0.2s, transform 0.2s;
         }
 
         .footer-cafe-link:hover {
-            background-color: #FF9F1C;
-            color: #FFFFFF;
+            background-color: #FFD166;
+            transform: translateY(-2px);
         }
 
-        footer p {
+        .footer-copy {
             margin: 0;
+            color: #888888;
+            font-size: 14px;
+            line-height: 1.5;
         }
 
         /* =========================================
@@ -466,11 +463,6 @@
 
             .notice-list {
                 font-size: 16px;
-            }
-
-            .footer-cafe-link {
-                font-size: 14px;
-                padding: 7px 14px;
             }
         }
     </style>
@@ -570,10 +562,8 @@
 
     <!-- 공통 하단 푸터 -->
     <footer>
-        <div class="footer-cafe-wrap">
-            <a href="https://cafe.naver.com/gamsamos2" class="footer-cafe-link" target="_blank" rel="noopener noreferrer">지감모 공식 네이버 카페 (활동 후기 · 회의록)</a>
-        </div>
-        <p>© 2026 지감모 (부산 감천2동 봉사단체). All rights reserved.</p>
+        <a href="https://cafe.naver.com/gamsamos2" target="_blank" rel="noopener noreferrer" class="footer-cafe-link">☕ 지감모 공식 네이버 카페 (활동 후기 · 회의록)</a>
+        <p class="footer-copy">© 2026 지감모 (부산 감천2동 봉사단체). All rights reserved.</p>
     </footer>
 
     <!-- 자동 페이드 슬라이드 동작 스크립트 -->
