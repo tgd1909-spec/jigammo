@@ -231,3 +231,328 @@
             font-size: 22px;
             margin: 0 0 10px 0;
         }
+
+        .inquiry-box p {
+            font-size: 17px;
+            line-height: 1.7;
+            color: #444444;
+            margin: 0 0 22px 0;
+            word-break: keep-all;
+        }
+
+        /* 공식 네이버 카페 둥근 강조 버튼 */
+        .cafe-btn-wrap {
+            margin-bottom: 16px;
+        }
+
+        .cafe-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #FF9F1C 0%, #D35400 100%);
+            color: #FFFFFF;
+            text-decoration: none;
+            font-size: 17px;
+            font-weight: bold;
+            padding: 14px 30px;
+            border-radius: 50px;
+            box-shadow: 0 4px 12px rgba(211, 84, 0, 0.25);
+            transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
+            word-break: keep-all;
+        }
+
+        .cafe-btn:hover {
+            filter: brightness(1.05);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(211, 84, 0, 0.32);
+        }
+
+        .cafe-btn:active {
+            transform: translateY(0);
+        }
+
+        .inquiry-actions {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .inquiry-btn {
+            display: inline-block;
+            background-color: #FF9F1C;
+            color: #FFFFFF;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: bold;
+            padding: 12px 24px;
+            border-radius: 50px;
+            transition: background-color 0.2s ease;
+        }
+
+        .inquiry-btn:hover {
+            background-color: #D35400;
+        }
+
+        .inquiry-btn.secondary {
+            background-color: #FFFFFF;
+            color: #D35400;
+            border: 2px solid #FF9F1C;
+        }
+
+        .inquiry-btn.secondary:hover {
+            background-color: #FFE8D6;
+        }
+
+        /* 6. 공통 푸터 (전 페이지 100% 통일 규격) */
+        footer {
+            margin-top: 60px;
+            border-top: 1px solid #FFE8D6;
+            padding: 36px 20px 44px;
+            text-align: center;
+            background-color: #FDFBF7;
+            font-family: 'Gowun Dodum', sans-serif;
+        }
+
+        .footer-cafe-link {
+            display: inline-block;
+            background-color: #FFE8D6;
+            color: #D35400;
+            font-size: 15px;
+            font-weight: 700;
+            text-decoration: none;
+            padding: 10px 22px;
+            border-radius: 999px;
+            margin-bottom: 16px;
+            transition: background-color 0.2s, transform 0.2s;
+        }
+
+        .footer-cafe-link:hover {
+            background-color: #FFD166;
+            transform: translateY(-2px);
+        }
+
+        .footer-copy {
+            margin: 0;
+            color: #888888;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        /* 7. 토스트 알림 (복사 완료 메시지) */
+        .toast {
+            position: fixed;
+            bottom: 32px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background-color: #333333;
+            color: #FFFFFF;
+            padding: 14px 26px;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: bold;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+            z-index: 2000;
+            white-space: nowrap;
+        }
+
+        .toast.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* 8. 모바일 반응형 */
+        @media (max-width: 768px) {
+            .header-inner {
+                height: 60px;
+                padding: 0 16px;
+            }
+
+            .logo {
+                font-size: 20px;
+            }
+
+            nav {
+                gap: 16px;
+            }
+
+            nav a {
+                font-size: 14px;
+            }
+
+            .container {
+                width: calc(100% - 24px);
+                margin: 24px auto;
+                padding: 24px 18px;
+            }
+
+            h1 {
+                font-size: 26px;
+            }
+
+            .page-subtitle {
+                font-size: 15px;
+                margin-bottom: 24px;
+            }
+
+            .info-box {
+                padding: 20px 18px;
+            }
+
+            .info-box h2 {
+                font-size: 20px;
+            }
+
+            .info-box p,
+            .principle-list {
+                font-size: 16px;
+            }
+
+            .account-box {
+                flex-direction: column;
+                align-items: stretch;
+                text-align: center;
+                padding: 16px;
+            }
+
+            .account-number {
+                font-size: 19px;
+            }
+
+            .copy-btn,
+            .cafe-btn,
+            .inquiry-btn {
+                width: 100%;
+            }
+
+            .cafe-btn {
+                font-size: 15px;
+                padding: 14px 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 공통 상단 헤더 -->
+    <header>
+        <div class="header-inner">
+            <a href="index.html" class="logo">지감모</a>
+            <nav>
+                <a href="01.html">지감모 소개</a>
+                <a href="02.html">활동 내역</a>
+                <a href="03.html" class="active">후원 안내</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 메인 콘텐츠 -->
+    <main class="container">
+        <h1>참여 및 후원 안내</h1>
+        <p class="page-subtitle">감천2동 이웃들의 작은 정성이 모여 더 따뜻한 마을을 만듭니다.</p>
+
+        <!-- 1. 가입 조건 -->
+        <section class="info-box">
+            <h2>🏡 가입 조건</h2>
+            <p>
+                지감모는 이웃과 함께하는 따뜻한 마을 봉사단체입니다.<br>
+                가입 대상은 <span class="highlight">감천2동 거주자 (만 20세 이상)</span>입니다.
+            </p>
+        </section>
+
+        <!-- 2. 회비 안내 -->
+        <section class="info-box">
+            <h2>💰 회비 안내</h2>
+            <p>
+                누구나 부담 없이 마음을 나눌 수 있도록 회비를 정했습니다.<br>
+                회비는 <span class="highlight">매달 5,000원</span>이며, <span class="highlight">1년치를 한 번에 납부하시면 50,000원</span>입니다.
+            </p>
+
+            <div class="account-box">
+                <div class="account-info">
+                    <span class="account-label">카카오뱅크 · 지감모 모임통장</span>
+                    <span class="account-number">79422284328</span>
+                </div>
+                <button type="button" class="copy-btn" onclick="copyAccount()">계좌번호 복사</button>
+            </div>
+        </section>
+
+        <!-- 3. 후원 원칙 -->
+        <section class="info-box">
+            <h2>✨ 후원 원칙</h2>
+            <p>
+                여러분이 정성껏 모아주신 소중한 회비는 <strong class="highlight">매 활동 시 투명하게 사용</strong>됩니다.
+            </p>
+            <ul class="principle-list">
+                <li><strong>전액 마을 봉사 활용:</strong> 모인 회비는 감천2동 이웃을 위한 봉사 물품 및 활동 경비로만 쓰입니다.</li>
+                <li><strong>월 1회 투명한 결산 공개:</strong> <strong class="highlight">물품 구매 영수증과 지출 내역은 매월 말, 한 달에 한 번씩</strong> 깔끔하게 정리하여 <strong class="highlight">'활동 내역' 게시판</strong>을 통해 모든 멤버에게 숨김없이 공유합니다.</li>
+            </ul>
+        </section>
+
+        <!-- 4. 가입·후원 문의 -->
+        <section class="inquiry-box">
+            <h2>🤝 지감모와 함께하고 싶으신가요?</h2>
+            <p>
+                감천2동 주민 가입 신청이나 활동 후기·회의록 확인, 후원 문의는<br>
+                아래 버튼을 통해 편하게 확인하고 참여하실 수 있습니다.
+            </p>
+            <div class="cafe-btn-wrap">
+                <a href="https://cafe.naver.com/gamsamos2" target="_blank" rel="noopener noreferrer" class="cafe-btn">☕ 지감모 네이버 카페 바로가기 (활동 후기 · 회의록)</a>
+            </div>
+            <div class="inquiry-actions">
+                <a href="https://forms.gle/r3ZM26JhD5KFD7q9A" target="_blank" rel="noopener noreferrer" class="inquiry-btn">📩 가입 및 후원 문의하기 (구글폼)</a>
+                <a href="02.html" class="inquiry-btn secondary">지난 활동 내역 보기</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- 공통 하단 푸터 -->
+    <footer>
+        <a href="https://cafe.naver.com/gamsamos2" target="_blank" rel="noopener noreferrer" class="footer-cafe-link">☕ 지감모 공식 네이버 카페 (활동 후기 · 회의록)</a>
+        <p class="footer-copy">© 2026 지감모 (부산 감천2동 봉사단체). All rights reserved.</p>
+    </footer>
+
+    <!-- 계좌번호 복사 완료 토스트 알림 -->
+    <div id="toast" class="toast" role="status" aria-live="polite">계좌번호가 복사되었습니다!</div>
+
+    <script>
+        let toastTimer;
+
+        function copyAccount() {
+            const accountNumber = "79422284328";
+
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(accountNumber)
+                    .then(showToast)
+                    .catch(fallbackCopy);
+            } else {
+                fallbackCopy();
+            }
+
+            function fallbackCopy() {
+                const tempInput = document.createElement("textarea");
+                tempInput.value = accountNumber;
+                tempInput.style.position = "fixed";
+                tempInput.style.opacity = "0";
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand("copy");
+                document.body.removeChild(tempInput);
+                showToast();
+            }
+        }
+
+        function showToast() {
+            const toast = document.getElementById("toast");
+            toast.classList.add("show");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(function () {
+                toast.classList.remove("show");
+            }, 2000);
+        }
+    </script>
+
+</body>
+</html>
