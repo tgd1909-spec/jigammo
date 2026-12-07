@@ -21,6 +21,10 @@
         /* =========================================
            1. 기본 설정
            ========================================= */
+        html {
+            overflow-y: scroll; /* 스크롤바 유무에 따른 좌우 흔들림 방지 */
+        }
+
         * {
             box-sizing: border-box;
         }
@@ -42,7 +46,7 @@
         }
 
         /* =========================================
-           2. 공통 헤더 (모든 페이지 100% 동일 규격)
+           2. 공통 헤더 (모든 페이지 픽셀 단위 완전 통일)
            ========================================= */
         header {
             position: sticky;
@@ -51,50 +55,55 @@
             width: 100%;
             background-color: #FFD166;
             box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+            font-family: 'Gowun Dodum', sans-serif;
         }
 
         .header-inner {
             max-width: 1000px;
             width: 100%;
+            height: 70px;
             margin: 0 auto;
             padding: 0 20px;
-            height: 70px;
             display: flex;
             justify-content: space-between;
             align-items: center;
         }
 
         .logo {
+            font-size: 24px;
+            font-weight: 700;
+            line-height: 1;
             color: #D35400;
-            font-size: 28px;
-            font-weight: bold;
             text-decoration: none;
+            letter-spacing: -0.5px;
             white-space: nowrap;
         }
 
-        .nav-links {
+        nav {
             display: flex;
             align-items: center;
-            gap: 24px;
+            gap: 28px;
         }
 
-        .menu-item {
+        nav a {
+            font-size: 16px;
+            font-weight: 400;
+            line-height: 1;
+            color: #333333;
             text-decoration: none;
-            color: #444444;
-            font-size: 17px;
-            font-weight: bold;
-            padding: 6px 2px;
+            padding: 8px 2px;
             border-bottom: 3px solid transparent;
-            transition: color 0.25s ease, border-color 0.25s ease;
             white-space: nowrap;
+            transition: color 0.2s;
         }
 
-        .menu-item:hover {
+        nav a:hover,
+        nav a.active {
             color: #D35400;
+            font-weight: 700;
         }
 
-        .menu-item.active {
-            color: #D35400;
+        nav a.active {
             border-bottom: 3px solid #D35400;
         }
 
@@ -175,18 +184,69 @@
         }
 
         /* =========================================
-           4. 커뮤니티 이미지 & 2x2 주요 활동 카드
+           4. 대표 이미지 자동 페이드 슬라이드
            ========================================= */
-        .community-img {
+        .slider-container {
+            position: relative;
             width: 100%;
-            height: 300px;
-            object-fit: cover;
-            border-radius: 15px;
+            height: 360px;
             margin-top: 40px;
+            border-radius: 15px;
+            overflow: hidden;
             box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
-            display: block;
+            background-color: #FFE8D6;
         }
 
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transition: opacity 1s ease-in-out; /* 1초 동안 부드럽게 전환 */
+            pointer-events: none;
+        }
+
+        .slide.active {
+            opacity: 1;
+            z-index: 1;
+        }
+
+        .slider-dots {
+            position: absolute;
+            bottom: 14px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 6px 12px;
+            background-color: rgba(0, 0, 0, 0.28);
+            border-radius: 20px;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            padding: 0;
+            border: none;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.6);
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        .dot.active {
+            background-color: #FFD166;
+            transform: scale(1.25);
+        }
+
+        /* =========================================
+           5. 2x2 주요 활동 카드
+           ========================================= */
         .activity-section {
             margin-top: 56px;
             text-align: center;
@@ -237,7 +297,7 @@
         }
 
         /* =========================================
-           5. 하단 환영 안내 박스
+           6. 하단 환영 안내 박스
            ========================================= */
         .notice-box {
             background-color: #FDFBF7;
@@ -289,7 +349,7 @@
         }
 
         /* =========================================
-           6. 공통 푸터 (모든 페이지 100% 동일 규격)
+           7. 공통 푸터
            ========================================= */
         footer {
             max-width: 1000px;
@@ -308,25 +368,24 @@
         }
 
         /* =========================================
-           7. 모바일 반응형 (768px 이하)
+           8. 모바일 반응형 (768px 이하)
            ========================================= */
-        @media screen and (max-width: 768px) {
+        @media (max-width: 768px) {
             .header-inner {
                 height: 60px;
-                padding: 0 14px;
+                padding: 0 16px;
             }
 
             .logo {
-                font-size: 22px;
+                font-size: 20px;
             }
 
-            .nav-links {
-                gap: 14px;
+            nav {
+                gap: 16px;
             }
 
-            .menu-item {
-                font-size: 15px;
-                padding: 5px 2px;
+            nav a {
+                font-size: 14px;
             }
 
             .hero {
@@ -357,8 +416,8 @@
                 text-align: center;
             }
 
-            .community-img {
-                height: 200px;
+            .slider-container {
+                height: 220px;
                 margin-top: 28px;
             }
 
@@ -395,10 +454,10 @@
     <header>
         <div class="header-inner">
             <a href="index.html" class="logo">지감모</a>
-            <nav class="nav-links">
-                <a href="01.html" class="menu-item">지감모 소개</a>
-                <a href="02.html" class="menu-item">활동 내역</a>
-                <a href="03.html" class="menu-item">후원 안내</a>
+            <nav>
+                <a href="01.html">지감모 소개</a>
+                <a href="02.html">활동 내역</a>
+                <a href="03.html">후원 안내</a>
             </nav>
         </div>
     </header>
@@ -420,8 +479,24 @@
             </div>
         </section>
 
-        <!-- 공동체 이미지 -->
-        <img src="https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?q=80&w=1000&auto=format&fit=crop" alt="함께하는 공동체 모습" class="community-img">
+        <!-- 대표 이미지 자동 페이드 슬라이드 -->
+        <!-- [사진 교체 방법] 깃허브에 slide1.jpg, slide2.jpg, slide3.jpg 파일을 올린 뒤
+             아래 각 <img> 태그의 src="..." 안의 주소를 해당 파일명으로 바꿔주세요. -->
+        <section class="slider-container" id="activitySlider" aria-label="지감모 활동 사진 슬라이드">
+            <!-- 1번 사진: 교체 시 src="slide1.jpg" 로 변경 -->
+            <img src="https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?q=80&w=1000&auto=format&fit=crop" alt="지감모 활동 사진 1" class="slide active">
+            <!-- 2번 사진: 교체 시 src="slide2.jpg" 로 변경 -->
+            <img src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?q=80&w=1000&auto=format&fit=crop" alt="지감모 활동 사진 2" class="slide">
+            <!-- 3번 사진: 교체 시 src="slide3.jpg" 로 변경 -->
+            <img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?q=80&w=1000&auto=format&fit=crop" alt="지감모 활동 사진 3" class="slide">
+
+            <!-- 하단 인디케이터 점 (사진 개수를 4장으로 늘리면 아래 button 줄도 1개 복사해 추가하세요) -->
+            <div class="slider-dots">
+                <button type="button" class="dot active" aria-label="1번 사진 보기"></button>
+                <button type="button" class="dot" aria-label="2번 사진 보기"></button>
+                <button type="button" class="dot" aria-label="3번 사진 보기"></button>
+            </div>
+        </section>
 
         <!-- 2x2 주요 활동 카드 -->
         <section class="activity-section">
@@ -467,6 +542,66 @@
     <footer>
         <p>© 2026 지감모 (부산 감천2동 봉사단체). All rights reserved.</p>
     </footer>
+
+    <!-- 자동 페이드 슬라이드 동작 스크립트 -->
+    <script>
+        (function () {
+            const slider = document.getElementById('activitySlider');
+            const slides = slider.querySelectorAll('.slide');
+            const dots = slider.querySelectorAll('.dot');
+            let currentIndex = 0;
+            let slideTimer = null;
+            let isHovered = false;
+
+            function showSlide(index) {
+                slides[currentIndex].classList.remove('active');
+                dots[currentIndex].classList.remove('active');
+                currentIndex = index;
+                slides[currentIndex].classList.add('active');
+                dots[currentIndex].classList.add('active');
+            }
+
+            function nextSlide() {
+                const nextIndex = (currentIndex + 1) % slides.length;
+                showSlide(nextIndex);
+            }
+
+            function startSlider() {
+                stopSlider();
+                slideTimer = setInterval(nextSlide, 4000); // 4초마다 자동 전환
+            }
+
+            function stopSlider() {
+                if (slideTimer) {
+                    clearInterval(slideTimer);
+                    slideTimer = null;
+                }
+            }
+
+            // 마우스를 올리면 일시 정지, 떼면 다시 재생
+            slider.addEventListener('mouseenter', function () {
+                isHovered = true;
+                stopSlider();
+            });
+
+            slider.addEventListener('mouseleave', function () {
+                isHovered = false;
+                startSlider();
+            });
+
+            // 하단 인디케이터 점 클릭 시 해당 사진으로 이동
+            dots.forEach(function (dot, index) {
+                dot.addEventListener('click', function () {
+                    showSlide(index);
+                    if (!isHovered) {
+                        startSlider();
+                    }
+                });
+            });
+
+            startSlider();
+        })();
+    </script>
 
 </body>
 </html>
