@@ -4,18 +4,29 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>지감모 - 지성이면 감천, 마음이 모이는 곳</title>
-    
-    <!-- [폰트 가져오기] 고운돋움(Gowun Dodum) 폰트 -->
+
+    <!-- 카카오톡 등 SNS 공유 시 표시되는 Open Graph 태그 -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="지감모 - 지성이면 감천, 마음이 모이는 곳">
+    <meta property="og:description" content="부산 감천2동 주민 봉사단체 지감모입니다. 환경 개선, 이웃 돌봄, 문화 보존으로 살기 좋은 마을을 함께 만들어갑니다.">
+    <meta property="og:image" content="https://jigammo.pages.dev/logo.jpg">
+    <meta property="og:url" content="https://jigammo.pages.dev/">
+
+    <!-- 고운돋움(Gowun Dodum) 웹 폰트 -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap" rel="stylesheet">
 
     <style>
         /* =========================================
-           1. 기본 설정 및 디자인 시스템 색상 적용
+           1. 기본 설정
            ========================================= */
+        * {
+            box-sizing: border-box;
+        }
+
         body {
-            background-color: #FDFBF7; /* 부드러운 아이보리 */
+            background-color: #FDFBF7;
             color: #333333;
             font-family: 'Gowun Dodum', sans-serif;
             margin: 0;
@@ -23,75 +34,84 @@
             line-height: 1.6;
         }
 
-        /* PC 화면을 위한 중앙 정렬 및 최대 너비(1000px) 설정 */
         .container {
             max-width: 1000px;
+            width: 100%;
             margin: 0 auto;
             padding: 0 20px;
         }
 
         /* =========================================
-           2. 공통 헤더 (상단 메뉴바)
+           2. 공통 헤더 (모든 페이지 100% 동일 규격)
            ========================================= */
         header {
-            background-color: #FFD166; /* 메인 옐로우 */
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            width: 100%;
+            background-color: #FFD166;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
         }
 
-        /* PC에서 메뉴가 양끝으로 찢어지지 않도록 헤더 안에도 1000px 컨테이너를 추가했습니다 */
-        .header-container {
+        .header-inner {
             max-width: 1000px;
+            width: 100%;
             margin: 0 auto;
-            padding: 20px;
+            padding: 0 20px;
+            height: 70px;
             display: flex;
             justify-content: space-between;
             align-items: center;
         }
 
-        header .logo {
-            color: #D35400; /* 진한 오렌지 */
-            font-size: 32px;
+        .logo {
+            color: #D35400;
+            font-size: 28px;
             font-weight: bold;
             text-decoration: none;
+            white-space: nowrap;
         }
 
-        header .nav-links {
+        .nav-links {
             display: flex;
-            gap: 20px;
+            align-items: center;
+            gap: 24px;
         }
 
-        header .menu-item {
+        .menu-item {
             text-decoration: none;
-            color: #555555;
-            font-size: 18px;
+            color: #444444;
+            font-size: 17px;
             font-weight: bold;
-            padding: 5px 10px;
-            transition: all 0.3s ease;
+            padding: 6px 2px;
+            border-bottom: 3px solid transparent;
+            transition: color 0.25s ease, border-color 0.25s ease;
+            white-space: nowrap;
         }
 
-        header .menu-item:hover {
-            color: #FF9F1C; /* 메인 오렌지 */
+        .menu-item:hover {
+            color: #D35400;
         }
 
-        header .menu-item.active {
-            color: #D35400; /* 진한 오렌지 */
-            border-bottom: 3px solid #D35400; /* 진한 오렌지색 밑줄 */
+        .menu-item.active {
+            color: #D35400;
+            border-bottom: 3px solid #D35400;
         }
 
         /* =========================================
-           3. 메인 콘텐츠 영역 (Hero)
+           3. 메인 히어로 배너 & CTA 버튼
            ========================================= */
         .hero {
-            background-color: #FFE8D6; /* 연한 살구색 배경 */
+            background-color: #FFE8D6;
             text-align: center;
-            padding: 60px 20px;
-            margin-top: 40px;
+            padding: 60px 24px;
+            margin-top: 36px;
             border-radius: 20px;
             box-shadow: 0 4px 15px rgba(255, 159, 28, 0.1);
         }
 
         .official-logo {
-            max-width: 350px;
+            max-width: 340px;
             width: 100%;
             height: auto;
             margin-bottom: 20px;
@@ -101,26 +121,81 @@
         .hero h2 {
             color: #D35400;
             font-size: 32px;
-            margin-bottom: 15px;
+            margin: 0 0 14px 0;
         }
 
         .hero p {
             font-size: 20px;
             color: #444444;
+            margin: 0;
+        }
+
+        .cta-group {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 14px;
+            margin-top: 32px;
+            flex-wrap: wrap;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            padding: 13px 28px;
+            border-radius: 30px;
+            font-size: 17px;
+            font-weight: bold;
+            text-decoration: none;
+            transition: all 0.25s ease;
+        }
+
+        .cta-primary {
+            background-color: #FF9F1C;
+            color: #FFFFFF;
+            border: 2px solid #FF9F1C;
+            box-shadow: 0 4px 10px rgba(255, 159, 28, 0.25);
+        }
+
+        .cta-primary:hover {
+            background-color: #D35400;
+            border-color: #D35400;
+            transform: translateY(-2px);
+        }
+
+        .cta-outline {
+            background-color: #FDFBF7;
+            color: #D35400;
+            border: 2px solid #D35400;
+        }
+
+        .cta-outline:hover {
+            background-color: #D35400;
+            color: #FFFFFF;
+            transform: translateY(-2px);
         }
 
         /* =========================================
-           4. 주요 활동 안내 (정관 제4조 요약)
+           4. 커뮤니티 이미지 & 2x2 주요 활동 카드
            ========================================= */
+        .community-img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin-top: 40px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+            display: block;
+        }
+
         .activity-section {
-            margin-top: 60px;
+            margin-top: 56px;
             text-align: center;
         }
-        
+
         .activity-section h3 {
             color: #D35400;
             font-size: 28px;
-            margin-bottom: 30px;
+            margin: 0 0 28px 0;
         }
 
         .activity-grid {
@@ -134,18 +209,18 @@
             border: 2px solid #FFD166;
             border-radius: 15px;
             padding: 30px 20px;
-            transition: 0.3s;
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
         }
 
         .activity-card:hover {
             border-color: #FF9F1C;
-            transform: translateY(-5px);
+            transform: translateY(-4px);
             box-shadow: 0 6px 12px rgba(255, 159, 28, 0.15);
         }
 
         .activity-icon {
-            font-size: 40px;
-            margin-bottom: 15px;
+            font-size: 38px;
+            margin-bottom: 12px;
         }
 
         .activity-title {
@@ -161,38 +236,29 @@
             margin: 0;
         }
 
-        /* 임시 이미지 영역 - 안정적인 Unsplash 주소로 교체했습니다 */
-        .community-img {
-            width: 100%;
-            height: 300px;
-            object-fit: cover;
-            border-radius: 15px;
-            margin-top: 40px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-        }
-
         /* =========================================
-           5. 가입 안내 박스 (정관 제5, 6조 요약)
+           5. 하단 환영 안내 박스
            ========================================= */
         .notice-box {
             background-color: #FDFBF7;
             border: 2px solid #FF9F1C;
             border-radius: 15px;
-            padding: 40px 30px;
+            padding: 38px 28px;
             max-width: 700px;
-            margin: 60px auto 0 auto;
+            margin: 56px auto 0 auto;
             text-align: center;
         }
 
         .notice-box h3 {
             color: #D35400;
-            margin-top: 0;
+            margin: 0 0 12px 0;
             font-size: 24px;
         }
 
         .notice-box p {
             font-size: 18px;
-            margin-bottom: 20px;
+            margin: 0 0 22px 0;
+            color: #444444;
         }
 
         .notice-list {
@@ -206,9 +272,13 @@
         }
 
         .notice-list li {
-            margin-bottom: 12px;
-            padding-left: 30px;
+            margin-bottom: 10px;
+            padding-left: 28px;
             position: relative;
+        }
+
+        .notice-list li:last-child {
+            margin-bottom: 0;
         }
 
         .notice-list li::before {
@@ -219,73 +289,141 @@
         }
 
         /* =========================================
-           6. 꼬리말 (Footer)
+           6. 공통 푸터 (모든 페이지 100% 동일 규격)
            ========================================= */
         footer {
-            text-align: center;
-            padding: 40px 20px;
-            margin-top: 60px;
+            max-width: 1000px;
+            width: 100%;
+            margin: 60px auto 0 auto;
+            padding: 32px 20px;
+            background-color: #FDFBF7;
             border-top: 1px solid #FFE8D6;
+            text-align: center;
             color: #888888;
+            font-size: 15px;
+        }
+
+        footer p {
+            margin: 0;
         }
 
         /* =========================================
-           7. 모바일 반응형 설정 (스마트폰 화면)
+           7. 모바일 반응형 (768px 이하)
            ========================================= */
         @media screen and (max-width: 768px) {
-            .header-container {
-                flex-direction: column;
-                gap: 15px;
+            .header-inner {
+                height: 60px;
+                padding: 0 14px;
             }
+
+            .logo {
+                font-size: 22px;
+            }
+
+            .nav-links {
+                gap: 14px;
+            }
+
+            .menu-item {
+                font-size: 15px;
+                padding: 5px 2px;
+            }
+
             .hero {
-                padding: 40px 20px;
+                padding: 40px 18px;
+                margin-top: 24px;
             }
+
+            .official-logo {
+                max-width: 240px;
+            }
+
             .hero h2 {
-                font-size: 26px;
+                font-size: 24px;
             }
+
+            .hero p {
+                font-size: 17px;
+            }
+
+            .cta-group {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .cta-btn {
+                width: 100%;
+                max-width: 260px;
+                text-align: center;
+            }
+
+            .community-img {
+                height: 200px;
+                margin-top: 28px;
+            }
+
+            .activity-section {
+                margin-top: 44px;
+            }
+
+            .activity-section h3 {
+                font-size: 24px;
+            }
+
             .activity-grid {
                 grid-template-columns: 1fr;
             }
-            .community-img {
-                height: 200px;
-            }
+
             .notice-box {
-                padding: 30px 20px;
+                padding: 28px 18px;
+                margin-top: 44px;
+            }
+
+            .notice-box h3 {
+                font-size: 21px;
+            }
+
+            .notice-list {
+                font-size: 16px;
             }
         }
     </style>
 </head>
 <body>
 
-    <!-- [공통 HTML 헤더 뼈대] -->
+    <!-- 공통 상단 헤더 -->
     <header>
-        <div class="header-container">
+        <div class="header-inner">
             <a href="index.html" class="logo">지감모</a>
-            <div class="nav-links">
+            <nav class="nav-links">
                 <a href="01.html" class="menu-item">지감모 소개</a>
                 <a href="02.html" class="menu-item">활동 내역</a>
                 <a href="03.html" class="menu-item">후원 안내</a>
-            </div>
+            </nav>
         </div>
     </header>
 
-    <!-- 중앙 정렬을 위한 1000px 컨테이너 -->
+    <!-- 메인 콘텐츠 -->
     <main class="container">
-        
-        <!-- 대문(Hero) 영역 -->
+
+        <!-- 히어로 배너 -->
         <section class="hero">
-            <!-- 사용자 업로드 로고 -->
             <img src="logo.jpg" alt="지감모 공식 로고" class="official-logo">
-            
             <h2>살기 좋은 감천을 만드는 우리들의 이야기</h2>
             <p>감천2동의 발전을 위해 따뜻한 이웃들이 모였습니다.<br>
             함께 소통하고 봉사하며 더 나은 마을을 만들어갑니다.</p>
+
+            <!-- 바로가기 CTA 버튼 -->
+            <div class="cta-group">
+                <a href="02.html" class="cta-btn cta-primary">활동 내역 보러가기</a>
+                <a href="03.html" class="cta-btn cta-outline">참여 및 후원 안내</a>
+            </div>
         </section>
 
-        <!-- 공동체 모습 시각 자료 -->
+        <!-- 공동체 이미지 -->
         <img src="https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?q=80&w=1000&auto=format&fit=crop" alt="함께하는 공동체 모습" class="community-img">
 
-        <!-- 주요 활동 안내 -->
+        <!-- 2x2 주요 활동 카드 -->
         <section class="activity-section">
             <h3>우리는 이런 활동을 합니다</h3>
             <div class="activity-grid">
@@ -312,8 +450,8 @@
             </div>
         </section>
 
-        <!-- 회원 가입 안내 상자 -->
-        <div class="notice-box">
+        <!-- 하단 환영 안내 박스 -->
+        <section class="notice-box">
             <h3>🧡 감천2동 주민 여러분을 환영합니다!</h3>
             <p>지감모는 우리 마을을 사랑하는 분들의 참여를 기다리고 있습니다.</p>
             <ul class="notice-list">
@@ -321,11 +459,11 @@
                 <li><strong>회원 의무:</strong> 연 3회 이상 활동 참여 및 회칙 준수</li>
                 <li><strong>월 회비:</strong> 5,000원 (회계 투명성 보장)</li>
             </ul>
-        </div>
+        </section>
 
     </main>
 
-    <!-- 꼬리말 -->
+    <!-- 공통 하단 푸터 -->
     <footer>
         <p>© 2026 지감모 (부산 감천2동 봉사단체). All rights reserved.</p>
     </footer>
