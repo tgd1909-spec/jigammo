@@ -188,18 +188,30 @@
             background-color: #FDFBF7;
         }
 
-        .gallery-card img {
+        /* 부드러운 크로스페이드 전환을 위한 겹침 스타일 */
+        .card-thumb-wrap img {
+            position: absolute;
+            top: 0;
+            left: 0;
             width: 100%;
             height: 100%;
             object-fit: cover;
             object-position: center 20%;
             display: block;
+            opacity: 0;
+            transition: opacity 0.7s ease-in-out;
+        }
+
+        .card-thumb-wrap img.active {
+            opacity: 1;
+            z-index: 1;
         }
 
         .photo-count-badge {
             position: absolute;
             right: 10px;
             bottom: 10px;
+            z-index: 2;
             background-color: rgba(0, 0, 0, 0.65);
             color: #FFFFFF;
             font-size: 12px;
@@ -531,7 +543,7 @@
            - category: "마을 정화", "이웃 나눔", "마을 행사" 중 하나를 적어주세요.
            - images: 깃허브에 올린 사진 파일명을 ["사진1.jpg", "사진2.jpg"] 형태로 넣어주세요.
            ===================================================================== */
-       const activities = [
+        const activities = [
             {
                 category: "마을 정화",
                 date: "2026.11.01",
@@ -624,8 +636,9 @@
                 ]
             }
         ];
+
         /* =====================================================================
-           아래부터는 갤러리 생성, 필터, 모달 슬라이드 작동 코드입니다. (수정 불필요)
+           아래부터는 갤러리 생성, 썸네일 자동 전환, 필터, 모달 슬라이드 코드입니다.
            ===================================================================== */
         const galleryContainer = document.getElementById('galleryContainer');
         const filterButtons = document.querySelectorAll('.filter-btn');
@@ -642,9 +655,23 @@
         let currentImages = [];
         let currentImageIndex = 0;
 
+        // 자동 전환 타이머 관리용 배열 (필터 변경 시 중복 실행 방지)
+        let cardTimeouts = [];
+        let cardIntervals = [];
+
+        function clearAllCardTimers() {
+            cardTimeouts.forEach(id => clearTimeout(id));
+            cardIntervals.forEach(id => clearInterval(id));
+            cardTimeouts = [];
+            cardIntervals = [];
+        }
+
         // 1. 갤러리 카드 자동 생성 함수
         function renderGallery(selectedCategory = '전체') {
+            clearAllCardTimers();
             galleryContainer.innerHTML = '';
+
+            let visibleOrder = 0;
 
             activities.forEach((item, index) => {
                 if (selectedCategory !== '전체' && item.category !== selectedCategory) {
@@ -655,14 +682,18 @@
                 card.className = 'gallery-card';
                 card.onclick = () => openModal(index);
 
-                const thumbSrc = item.images && item.images.length > 0 ? item.images[0] : '';
-                const photoCountBadge = item.images.length > 1
-                    ? `<span class="photo-count-badge">사진 ${item.images.length}장</span>`
+                const images = item.images || [];
+                const imagesHtml = images.map((src, imgIdx) => `
+                    <img src="${src}" alt="${item.title} ${imgIdx + 1}" class="${imgIdx === 0 ? 'active' : ''}" loading="lazy">
+                `).join('');
+
+                const photoCountBadge = images.length > 1
+                    ? `<span class="photo-count-badge">사진 ${images.length}장</span>`
                     : '';
 
                 card.innerHTML = `
                     <div class="card-thumb-wrap">
-                        <img src="${thumbSrc}" alt="${item.title}" loading="lazy">
+                        ${imagesHtml}
                         ${photoCountBadge}
                     </div>
                     <div class="gallery-text">
@@ -676,6 +707,37 @@
                 `;
 
                 galleryContainer.appendChild(card);
+
+                // 사진이 2장 이상인 카드만 4초 간격 자동 전환 (카드별 0.8초 시간차)
+                if (images.length > 1) {
+                    const imgElements = card.querySelectorAll('.card-thumb-wrap img');
+                    let currentIdx = 0;
+                    let isPaused = false;
+
+                    card.addEventListener('mouseenter', () => {
+                        isPaused = true;
+                    });
+
+                    card.addEventListener('mouseleave', () => {
+                        isPaused = false;
+                    });
+
+                    const delay = visibleOrder * 800; // 카드 순서별 0.8초 시간차
+
+                    const timeoutId = setTimeout(() => {
+                        const intervalId = setInterval(() => {
+                            if (isPaused) return;
+                            imgElements[currentIdx].classList.remove('active');
+                            currentIdx = (currentIdx + 1) % imgElements.length;
+                            imgElements[currentIdx].classList.add('active');
+                        }, 4000);
+                        cardIntervals.push(intervalId);
+                    }, delay);
+
+                    cardTimeouts.push(timeoutId);
+                }
+
+                visibleOrder++;
             });
         }
 
@@ -688,7 +750,7 @@
             });
         });
 
-        // 3. 상세 모달 열기
+        // 3. 상세 모달 열기 (수동 슬라이드 유지)
         function openModal(activityIndex) {
             const item = activities[activityIndex];
             currentImages = item.images || [];
