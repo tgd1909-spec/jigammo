@@ -270,6 +270,33 @@
             font-size: 15px;
         }
 
+        .footer-links {
+            margin-bottom: 14px;
+        }
+
+        .cafe-link {
+            display: inline-block;
+            color: #D35400;
+            font-size: 16px;
+            font-weight: 700;
+            text-decoration: none;
+            padding: 8px 18px;
+            border-radius: 24px;
+            background-color: #FFE8D6;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .cafe-link:hover {
+            background-color: #FF9F1C;
+            color: #FFFFFF;
+        }
+
+        .copyright {
+            margin: 0;
+            font-size: 15px;
+            color: #888888;
+        }
+
         /* ========================================= */
         /* 4. 모바일 반응형 (768px 이하) */
         /* ========================================= */
@@ -335,6 +362,11 @@
                 grid-template-columns: 1fr;
                 gap: 16px;
             }
+
+            .cafe-link {
+                font-size: 15px;
+                padding: 8px 14px;
+            }
         }
     </style>
 </head>
@@ -356,9 +388,9 @@
     <main class="main-container">
         <div class="content-box">
             
-            <!-- 상단 대표 이미지 (깃허브 저장소에 intro.png 업로드 시 자동 표시) -->
+            <!-- 상단 대표 이미지 (깃허브 저장소에 intro.jpg 업로드 시 자동 표시) -->
             <div class="intro-image-wrap">
-                <img src="intro.png"
+                <img src="intro.jpg"
                      alt="감천2동 이웃들과 함께하는 지감모"
                      onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                 <div class="image-placeholder">
@@ -405,7 +437,12 @@
 
     <!-- 공통 하단 푸터 -->
     <footer>
-        © 2026 지감모 (부산 감천2동 봉사단체). All rights reserved.
+        <div class="footer-links">
+            <a href="https://cafe.naver.com/gamsamos2" target="_blank" rel="noopener noreferrer" class="cafe-link">
+                ☕ 지감모 공식 네이버 카페 (활동 후기 · 회의록)
+            </a>
+        </div>
+        <p class="copyright">© 2026 지감모 (부산 감천2동 봉사단체). All rights reserved.</p>
     </footer>
 
 </body>
