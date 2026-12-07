@@ -4,100 +4,98 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>지감모 - 활동 내역</title>
-    
-    <!-- 고운돋움 폰트를 자동으로 불러옵니다 -->
+
+    <!-- 구글 폰트: 고운돋움(Gowun Dodum) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap" rel="stylesheet">
 
     <style>
         /* =========================================
-           1. 폰트 및 기본 설정
+           1. 기본 설정 (모든 요소 box-sizing 통일)
            ========================================= */
-        body {
-            background-color: #FDFBF7; 
-            margin: 0;
-            font-family: 'Gowun Dodum', sans-serif;
-            color: #333;
+        *, *::before, *::after {
+            box-sizing: border-box;
         }
 
-        /* 메인 컨테이너 레이아웃 (최대 너비 1000px, 가운데 정렬) */
+        body {
+            background-color: #FDFBF7;
+            margin: 0;
+            font-family: 'Gowun Dodum', sans-serif;
+            color: #333333;
+        }
+
         .main-container {
             max-width: 1000px;
+            width: 100%;
             margin: 0 auto;
             padding: 0 20px;
         }
 
         /* =========================================
-           2. 공통 헤더 (Header) 디자인
+           2. 공통 헤더 (모든 페이지 100% 통일)
            ========================================= */
         header {
-            background-color: #FFD166; 
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1); /* 하단 그림자 */
             position: sticky;
             top: 0;
-            z-index: 100;
+            z-index: 1000;
+            width: 100%;
+            background-color: #FFD166;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
         }
-        
-        .header-container {
-            max-width: 1000px; /* 헤더 내부 컨테이너 */
+
+        .header-inner {
+            max-width: 1000px;
+            width: 100%;
             margin: 0 auto;
-            padding: 15px 20px;
+            padding: 0 20px;
+            height: 70px;
             display: flex;
             justify-content: space-between;
             align-items: center;
         }
 
-        /* 로고 텍스트 */
         .logo {
             color: #D35400;
             font-size: 32px;
             font-weight: bold;
-            text-decoration: none; /* 밑줄 없음 */
+            text-decoration: none;
         }
 
-        /* 메뉴 그룹 */
         nav {
             display: flex;
-            gap: 20px; /* 메뉴 간 간격 20px */
+            gap: 20px;
+            align-items: center;
         }
 
-        /* 개별 메뉴 텍스트 */
         .menu-item {
-            color: #555555; 
+            color: #555555;
             font-size: 18px;
             font-weight: bold;
             text-decoration: none;
-            padding: 5px 0;
-            transition: 0.3s;
+            padding: 6px 2px;
+            border-bottom: 3px solid transparent;
+            transition: color 0.2s, border-color 0.2s;
         }
 
-        /* 메뉴 Hover 효과 (마우스 올렸을 때) */
         .menu-item:hover {
-            color: #FF9F1C; 
+            color: #FF9F1C;
         }
 
-        /* 메뉴 Active 효과 (현재 머무는 페이지) */
         .menu-item.active {
             color: #D35400;
-            border-bottom: 3px solid #D35400; /* 하단 테두리 3px */
-        }
-
-        /* 모바일 반응형 (화면이 작아지면 세로로 중앙 정렬) */
-        @media (max-width: 768px) {
-            .header-container {
-                flex-direction: column;
-                gap: 15px;
-            }
+            font-weight: bold;
+            border-bottom: 3px solid #D35400;
         }
 
         /* =========================================
-           활동 내역 본문 및 갤러리 디자인 (기존 유지)
+           3. 페이지 제목 및 안내 박스
            ========================================= */
         h1 {
             text-align: center;
             color: #D35400;
             margin-top: 40px;
+            margin-bottom: 16px;
             font-size: 32px;
         }
 
@@ -105,91 +103,166 @@
             background-color: #FFE8D6;
             color: #D35400;
             max-width: 800px;
-            margin: 20px auto 40px auto;
+            margin: 0 auto 30px auto;
             padding: 20px;
             border-radius: 15px;
             text-align: center;
             font-size: 18px;
+            line-height: 1.5;
         }
 
+        /* =========================================
+           4. 카테고리 필터 버튼
+           ========================================= */
+        .filter-bar {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .filter-btn {
+            font-family: 'Gowun Dodum', sans-serif;
+            font-size: 16px;
+            font-weight: bold;
+            padding: 8px 18px;
+            border-radius: 25px;
+            border: 2px solid #FFE8D6;
+            background-color: #FFFFFF;
+            color: #555555;
+            cursor: pointer;
+            transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+        }
+
+        .filter-btn:hover {
+            border-color: #FF9F1C;
+            color: #D35400;
+        }
+
+        .filter-btn.active {
+            background-color: #FF9F1C;
+            border-color: #FF9F1C;
+            color: #FFFFFF;
+        }
+
+        /* =========================================
+           5. 3열 카드 갤러리 (모바일 1열)
+           ========================================= */
         .gallery-container {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 25px;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
             margin-bottom: 40px;
         }
 
         .gallery-card {
-            background-color: white;
-            border: 2px solid #FFE8D6; 
+            background-color: #FFFFFF;
+            border: 2px solid #FFE8D6;
             border-radius: 15px;
             overflow: hidden;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
-            transition: transform 0.3s;
-            cursor: pointer; 
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+            transition: transform 0.25s, box-shadow 0.25s;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
         }
 
         .gallery-card:hover {
-            transform: translateY(-10px);
+            transform: translateY(-6px);
             box-shadow: 0 8px 16px rgba(255, 159, 28, 0.2);
+        }
+
+        .gallery-card.hidden {
+            display: none;
         }
 
         .gallery-card img {
             width: 100%;
-            height: 200px;
+            aspect-ratio: 4 / 3;
             object-fit: cover;
+            display: block;
         }
 
         .gallery-text {
-            padding: 15px;
+            padding: 16px;
             text-align: center;
+            flex-grow: 1;
         }
-        
+
+        .card-badge {
+            display: inline-block;
+            font-size: 13px;
+            font-weight: bold;
+            color: #D35400;
+            background-color: #FFE8D6;
+            padding: 3px 10px;
+            border-radius: 12px;
+            margin-bottom: 8px;
+        }
+
         .gallery-text h3 {
-            margin: 0 0 10px 0;
-            color: #FF9F1C; 
-            font-size: 22px;
+            margin: 0 0 8px 0;
+            color: #FF9F1C;
+            font-size: 20px;
         }
 
         .gallery-text p {
             margin: 0;
-            font-size: 16px;
-            color: #555;
+            font-size: 15px;
+            color: #555555;
             line-height: 1.5;
         }
 
-        /* 모달(팝업 창) 스타일 */
+        /* =========================================
+           6. 상세 모달 팝업
+           ========================================= */
         .modal {
-            display: none; 
+            display: none;
             position: fixed;
-            z-index: 1000;
+            z-index: 2000;
             left: 0;
             top: 0;
             width: 100%;
             height: 100%;
             overflow: auto;
-            background-color: rgba(0, 0, 0, 0.7); 
+            background-color: rgba(0, 0, 0, 0.7);
+            padding: 20px;
+        }
+
+        .modal.open {
+            display: flex;
+            justify-content: center;
+            align-items: center;
         }
 
         .modal-content {
-            background-color: white;
-            margin: 10% auto;
-            padding: 20px;
+            background-color: #FFFFFF;
+            padding: 28px;
             border-radius: 15px;
-            width: 80%;
-            max-width: 700px;
+            width: 100%;
+            max-width: 680px;
+            max-height: 90vh;
+            overflow-y: auto;
             position: relative;
-            box-shadow: 0 4px 15px rgba(255, 159, 28, 0.3);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
         }
 
         .modal-close {
             position: absolute;
-            right: 15px;
-            top: 10px;
-            font-size: 28px;
+            right: 18px;
+            top: 12px;
+            font-size: 32px;
             font-weight: bold;
             color: #D35400;
+            background: none;
+            border: none;
             cursor: pointer;
+            line-height: 1;
+        }
+
+        .modal-close:hover {
+            color: #FF9F1C;
         }
 
         .modal-image {
@@ -197,25 +270,28 @@
             max-height: 400px;
             object-fit: contain;
             border-radius: 10px;
-            margin-bottom: 20px;
+            margin-top: 12px;
+            margin-bottom: 18px;
+            background-color: #FDFBF7;
         }
 
         .modal-title {
             color: #FF9F1C;
-            font-size: 26px;
-            margin-bottom: 15px;
+            font-size: 24px;
+            margin: 0 0 12px 0;
             text-align: center;
         }
 
         .modal-description {
             font-size: 16px;
-            color: #555;
-            line-height: 1.6;
-            text-align: justify;
+            color: #444444;
+            line-height: 1.7;
+            margin: 0;
+            word-break: keep-all;
         }
 
         /* =========================================
-           3. 공통 푸터 (Footer) 디자인
+           7. 공통 푸터 (모든 페이지 100% 통일)
            ========================================= */
         footer {
             margin-top: 60px;
@@ -223,6 +299,27 @@
             padding: 40px 20px;
             text-align: center;
             color: #888888;
+            font-size: 15px;
+        }
+
+        /* =========================================
+           8. 모바일 반응형 (768px 이하)
+           ========================================= */
+        @media (max-width: 768px) {
+            .header-inner {
+                height: auto;
+                padding: 12px 20px;
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .gallery-container {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-content {
+                padding: 20px;
+            }
         }
     </style>
 </head>
@@ -230,13 +327,10 @@
 
     <!-- ================= 공통 헤더 시작 ================= -->
     <header>
-        <div class="header-container">
-            <!-- 로고를 누르면 index.html로 이동합니다 -->
+        <div class="header-inner">
             <a href="index.html" class="logo">지감모</a>
-            
             <nav>
-                <a href="index.html" class="menu-item">지감모 소개</a>
-                <!-- 현재 페이지이므로 class에 active를 추가했습니다 -->
+                <a href="01.html" class="menu-item">지감모 소개</a>
                 <a href="02.html" class="menu-item active">활동 내역</a>
                 <a href="03.html" class="menu-item">후원 안내</a>
             </nav>
@@ -246,46 +340,76 @@
 
     <!-- ================= 메인 콘텐츠 시작 ================= -->
     <main class="main-container">
-        
+
         <h1>지감모 따뜻한 활동 기록</h1>
 
         <div class="info-box">
             지성이면 감천, 마음이 모이는 곳! 지감모의 따뜻한 나눔 활동을 사진으로 만나보세요.
         </div>
 
+        <!-- 카테고리 필터 버튼 -->
+        <div class="filter-bar" role="group" aria-label="활동 카테고리 필터">
+            <button type="button" class="filter-btn active" data-filter="전체">전체</button>
+            <button type="button" class="filter-btn" data-filter="마을 정화">마을 정화</button>
+            <button type="button" class="filter-btn" data-filter="어르신 돌봄">어르신 돌봄</button>
+            <button type="button" class="filter-btn" data-filter="지역 행사">지역 행사</button>
+        </div>
+
         <!-- 사진 갤러리 시작 -->
         <div class="gallery-container">
-            
-            <!-- 아래 사진 주소(src)를 깃허브에 올리신 진짜 사진 이름(예: photo1.jpg)으로 바꿔주세요! -->
-            <div class="gallery-card" onClick="openModal(this)">
-                <img src="https://picsum.photos/400/300?random=1" alt="활동 사진 1">
+
+            <!-- ▼▼▼ 새로운 활동을 추가할 때 data-category에 [마을 정화 / 어르신 돌봄 / 지역 행사] 중 하나를 적어주세요 ▼▼▼ -->
+            <div class="gallery-card" data-category="마을 정화" onclick="openModal(this)">
+                <img src="https://picsum.photos/400/300?random=1" alt="마을 환경 정화 활동" loading="lazy">
                 <div class="gallery-text">
+                    <span class="card-badge">마을 정화</span>
                     <h3>마을 환경 정화 활동</h3>
                     <p>감천2동 골목길을 구석구석 청소하며 깨끗한 마을을 만들었습니다.</p>
                 </div>
             </div>
 
-            <div class="gallery-card" onClick="openModal(this)">
-                <img src="https://picsum.photos/400/300?random=2" alt="활동 사진 2">
+            <div class="gallery-card" data-category="어르신 돌봄" onclick="openModal(this)">
+                <img src="https://picsum.photos/400/300?random=2" alt="어르신 반찬 나눔" loading="lazy">
                 <div class="gallery-text">
+                    <span class="card-badge">어르신 돌봄</span>
                     <h3>어르신 반찬 나눔</h3>
                     <p>정성스럽게 만든 반찬을 홀로 계신 어르신들께 전달해 드렸습니다.</p>
                 </div>
             </div>
 
-            <div class="gallery-card" onClick="openModal(this)">
-                <img src="https://picsum.photos/400/300?random=3" alt="활동 사진 3">
+            <div class="gallery-card" data-category="어르신 돌봄" onclick="openModal(this)">
+                <img src="https://picsum.photos/400/300?random=3" alt="겨울철 연탄 배달" loading="lazy">
                 <div class="gallery-text">
+                    <span class="card-badge">어르신 돌봄</span>
                     <h3>겨울철 연탄 배달</h3>
                     <p>추운 겨울을 따뜻하게 보내실 수 있도록 이웃들에게 연탄을 나눴습니다.</p>
                 </div>
             </div>
 
-            <div class="gallery-card" onClick="openModal(this)">
-                <img src="https://picsum.photos/400/300?random=4" alt="활동 사진 4">
+            <div class="gallery-card" data-category="지역 행사" onclick="openModal(this)">
+                <img src="https://picsum.photos/400/300?random=4" alt="감천2동 마을 축제 지원" loading="lazy">
                 <div class="gallery-text">
+                    <span class="card-badge">지역 행사</span>
                     <h3>마을 축제 지원</h3>
                     <p>주민 모두가 함께 즐기는 감천2동 마을 축제에서 안내 봉사를 진행했습니다.</p>
+                </div>
+            </div>
+
+            <div class="gallery-card" data-category="마을 정화" onclick="openModal(this)">
+                <img src="https://picsum.photos/400/300?random=5" alt="골목길 화단 가꾸기" loading="lazy">
+                <div class="gallery-text">
+                    <span class="card-badge">마을 정화</span>
+                    <h3>골목길 화단 가꾸기</h3>
+                    <p>주민들과 함께 계절 꽃을 심어 화사한 골목 풍경을 조성했습니다.</p>
+                </div>
+            </div>
+
+            <div class="gallery-card" data-category="지역 행사" onclick="openModal(this)">
+                <img src="https://picsum.photos/400/300?random=6" alt="이웃 나눔 장터 운영" loading="lazy">
+                <div class="gallery-text">
+                    <span class="card-badge">지역 행사</span>
+                    <h3>이웃 나눔 장터</h3>
+                    <p>감천2동 주민들이 모여 물품을 나누고 소통하는 따뜻한 장터를 열었습니다.</p>
                 </div>
             </div>
 
@@ -295,10 +419,10 @@
     </main>
     <!-- ================= 메인 콘텐츠 끝 ================= -->
 
-    <!-- 모달(팝업 창) 구조 -->
-    <div id="galleryModal" class="modal">
+    <!-- 상세 모달 팝업 -->
+    <div id="galleryModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
         <div class="modal-content">
-            <span class="modal-close" onClick="closeModal()">&times;</span>
+            <button type="button" class="modal-close" onclick="closeModal()" aria-label="닫기">&times;</button>
             <img id="modalImage" src="" alt="확대 이미지" class="modal-image">
             <h2 id="modalTitle" class="modal-title">활동 제목</h2>
             <p id="modalDescription" class="modal-description">활동 상세 내용</p>
@@ -311,34 +435,68 @@
     </footer>
     <!-- ================= 공통 푸터 끝 ================= -->
 
-    <!-- 모달 기능 자바스크립트 -->
     <script>
+        // 1. 카테고리 필터 기능
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const galleryCards = document.querySelectorAll('.gallery-card');
+
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // 모든 버튼에서 active 제거 후 클릭한 버튼에만 추가
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+
+                const selectedCategory = button.getAttribute('data-filter');
+
+                galleryCards.forEach(card => {
+                    const cardCategory = card.getAttribute('data-category');
+                    if (selectedCategory === '전체' || cardCategory === selectedCategory) {
+                        card.classList.remove('hidden');
+                    } else {
+                        card.classList.add('hidden');
+                    }
+                });
+            });
+        });
+
+        // 2. 상세 모달 팝업 기능
         const modal = document.getElementById('galleryModal');
         const modalImage = document.getElementById('modalImage');
         const modalTitle = document.getElementById('modalTitle');
         const modalDescription = document.getElementById('modalDescription');
 
-        function openModal(element) {
-            const cardImage = element.querySelector('img').src;
-            const cardTitle = element.querySelector('h3').textContent;
-            const cardText = element.querySelector('p').textContent;
+        function openModal(cardElement) {
+            const cardImg = cardElement.querySelector('img');
+            const cardTitle = cardElement.querySelector('h3').textContent;
+            const cardText = cardElement.querySelector('p').textContent;
 
-            modalImage.src = cardImage;
+            modalImage.src = cardImg.src;
+            modalImage.alt = cardImg.alt;
             modalTitle.textContent = cardTitle;
-            modalDescription.textContent = cardText; 
+            modalDescription.textContent = cardText;
 
-            modal.style.display = 'block';
+            modal.classList.add('open');
+            document.body.style.overflow = 'hidden'; // 모달 열린 동안 배경 스크롤 방지
         }
 
         function closeModal() {
-            modal.style.display = 'none';
+            modal.classList.remove('open');
+            document.body.style.overflow = '';
         }
 
-        window.onclick = function(event) {
-            if (event.target == modal) {
+        // 모달 바깥 어두운 배경 클릭 시 닫기
+        modal.addEventListener('click', (event) => {
+            if (event.target === modal) {
                 closeModal();
             }
-        }
+        });
+
+        // 키보드 ESC 키 입력 시 닫기
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && modal.classList.contains('open')) {
+                closeModal();
+            }
+        });
     </script>
 
 </body>
