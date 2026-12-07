@@ -12,9 +12,13 @@
 
     <style>
         /* =========================================
-           1. 기본 설정 (모든 요소 box-sizing 통일)
+           1. 기본 설정 및 공통 헤더 (픽셀 단위 완전 통일)
            ========================================= */
-        *, *::before, *::after {
+        html {
+            overflow-y: scroll; /* 스크롤바 유무에 따른 좌우 흔들림 방지 */
+        }
+
+        * {
             box-sizing: border-box;
         }
 
@@ -25,16 +29,6 @@
             color: #333333;
         }
 
-        .main-container {
-            max-width: 1000px;
-            width: 100%;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-
-        /* =========================================
-           2. 공통 헤더 (모든 페이지 100% 통일)
-           ========================================= */
         header {
             position: sticky;
             top: 0;
@@ -42,55 +36,68 @@
             width: 100%;
             background-color: #FFD166;
             box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+            font-family: 'Gowun Dodum', sans-serif;
         }
 
         .header-inner {
             max-width: 1000px;
             width: 100%;
+            height: 70px;
             margin: 0 auto;
             padding: 0 20px;
-            height: 70px;
             display: flex;
             justify-content: space-between;
             align-items: center;
         }
 
         .logo {
+            font-size: 24px;
+            font-weight: 700;
+            line-height: 1;
             color: #D35400;
-            font-size: 32px;
-            font-weight: bold;
             text-decoration: none;
+            letter-spacing: -0.5px;
+            white-space: nowrap;
         }
 
         nav {
             display: flex;
-            gap: 20px;
             align-items: center;
+            gap: 28px;
         }
 
-        .menu-item {
-            color: #555555;
-            font-size: 18px;
-            font-weight: bold;
+        nav a {
+            font-size: 16px;
+            font-weight: 400;
+            line-height: 1;
+            color: #333333;
             text-decoration: none;
-            padding: 6px 2px;
+            padding: 8px 2px;
             border-bottom: 3px solid transparent;
-            transition: color 0.2s, border-color 0.2s;
+            white-space: nowrap;
+            transition: color 0.2s;
         }
 
-        .menu-item:hover {
-            color: #FF9F1C;
-        }
-
-        .menu-item.active {
+        nav a:hover,
+        nav a.active {
             color: #D35400;
-            font-weight: bold;
+            font-weight: 700;
+        }
+
+        nav a.active {
             border-bottom: 3px solid #D35400;
         }
 
         /* =========================================
-           3. 페이지 제목 및 안내 박스
+           2. 메인 레이아웃, 제목 및 안내 박스
            ========================================= */
+        .main-container {
+            max-width: 1000px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
         h1 {
             text-align: center;
             color: #D35400;
@@ -112,7 +119,7 @@
         }
 
         /* =========================================
-           4. 카테고리 필터 버튼
+           3. 카테고리 필터 버튼
            ========================================= */
         .filter-bar {
             display: flex;
@@ -147,7 +154,7 @@
         }
 
         /* =========================================
-           5. 3열 카드 갤러리 (모바일 1열)
+           4. 3열 카드 갤러리 (모바일 1열)
            ========================================= */
         .gallery-container {
             display: grid;
@@ -215,7 +222,7 @@
         }
 
         /* =========================================
-           6. 상세 모달 팝업
+           5. 상세 모달 팝업
            ========================================= */
         .modal {
             display: none;
@@ -291,7 +298,7 @@
         }
 
         /* =========================================
-           7. 공통 푸터 (모든 페이지 100% 통일)
+           6. 공통 푸터
            ========================================= */
         footer {
             margin-top: 60px;
@@ -303,14 +310,24 @@
         }
 
         /* =========================================
-           8. 모바일 반응형 (768px 이하)
+           7. 모바일 반응형 (768px 이하)
            ========================================= */
         @media (max-width: 768px) {
             .header-inner {
-                height: auto;
-                padding: 12px 20px;
-                flex-direction: column;
-                gap: 10px;
+                height: 60px;
+                padding: 0 16px;
+            }
+
+            .logo {
+                font-size: 20px;
+            }
+
+            nav {
+                gap: 16px;
+            }
+
+            nav a {
+                font-size: 14px;
             }
 
             .gallery-container {
@@ -330,9 +347,9 @@
         <div class="header-inner">
             <a href="index.html" class="logo">지감모</a>
             <nav>
-                <a href="01.html" class="menu-item">지감모 소개</a>
-                <a href="02.html" class="menu-item active">활동 내역</a>
-                <a href="03.html" class="menu-item">후원 안내</a>
+                <a href="01.html">지감모 소개</a>
+                <a href="02.html" class="active">활동 내역</a>
+                <a href="03.html">후원 안내</a>
             </nav>
         </div>
     </header>
@@ -442,7 +459,6 @@
 
         filterButtons.forEach(button => {
             button.addEventListener('click', () => {
-                // 모든 버튼에서 active 제거 후 클릭한 버튼에만 추가
                 filterButtons.forEach(btn => btn.classList.remove('active'));
                 button.classList.add('active');
 
@@ -476,7 +492,7 @@
             modalDescription.textContent = cardText;
 
             modal.classList.add('open');
-            document.body.style.overflow = 'hidden'; // 모달 열린 동안 배경 스크롤 방지
+            document.body.style.overflow = 'hidden';
         }
 
         function closeModal() {
@@ -484,14 +500,12 @@
             document.body.style.overflow = '';
         }
 
-        // 모달 바깥 어두운 배경 클릭 시 닫기
         modal.addEventListener('click', (event) => {
             if (event.target === modal) {
                 closeModal();
             }
         });
 
-        // 키보드 ESC 키 입력 시 닫기
         document.addEventListener('keydown', (event) => {
             if (event.key === 'Escape' && modal.classList.contains('open')) {
                 closeModal();
