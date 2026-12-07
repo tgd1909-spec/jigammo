@@ -12,8 +12,12 @@
     
     <style>
         /* ========================================= */
-        /* 1. 기본 설정 (전체 요소 box-sizing 통일) */
+        /* 1. 기본 및 공통 헤더 고정 규칙 */
         /* ========================================= */
+        html {
+            overflow-y: scroll; /* 스크롤바 유무에 따른 좌우 흔들림 방지 */
+        }
+
         * {
             box-sizing: border-box;
         }
@@ -29,9 +33,6 @@
             word-break: keep-all;
         }
 
-        /* ========================================= */
-        /* 2. 공통 헤더 (모든 페이지 100% 통일 규격) */
-        /* ========================================= */
         header {
             position: sticky;
             top: 0;
@@ -39,55 +40,60 @@
             width: 100%;
             background-color: #FFD166;
             box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+            font-family: 'Gowun Dodum', sans-serif;
         }
 
         .header-inner {
             max-width: 1000px;
             width: 100%;
+            height: 70px;
             margin: 0 auto;
             padding: 0 20px;
-            height: 70px;
             display: flex;
             justify-content: space-between;
             align-items: center;
         }
 
-        header .logo {
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            line-height: 1;
             color: #D35400;
-            font-size: 28px;
-            font-weight: bold;
             text-decoration: none;
             letter-spacing: -0.5px;
+            white-space: nowrap;
         }
 
-        header .nav-links {
+        nav {
             display: flex;
             align-items: center;
-            gap: 24px;
+            gap: 28px;
         }
 
-        header .menu-item {
+        nav a {
+            font-size: 16px;
+            font-weight: 400;
+            line-height: 1;
+            color: #333333;
             text-decoration: none;
-            color: #555555;
-            font-size: 17px;
-            font-weight: bold;
-            padding: 6px 2px;
+            padding: 8px 2px;
             border-bottom: 3px solid transparent;
-            transition: color 0.2s ease, border-color 0.2s ease;
+            white-space: nowrap;
+            transition: color 0.2s;
         }
 
-        header .menu-item:hover {
-            color: #FF9F1C;
-        }
-
-        header .menu-item.active {
+        nav a:hover,
+        nav a.active {
             color: #D35400;
-            font-weight: bold;
+            font-weight: 700;
+        }
+
+        nav a.active {
             border-bottom: 3px solid #D35400;
         }
 
         /* ========================================= */
-        /* 3. 메인 콘텐츠 레이아웃 */
+        /* 2. 메인 콘텐츠 레이아웃 */
         /* ========================================= */
         .main-container {
             max-width: 1000px;
@@ -245,7 +251,7 @@
         }
 
         /* ========================================= */
-        /* 4. 공통 푸터 */
+        /* 3. 공통 푸터 */
         /* ========================================= */
         footer {
             margin-top: 60px;
@@ -257,30 +263,28 @@
         }
 
         /* ========================================= */
-        /* 5. 모바일 반응형 (768px 이하) */
+        /* 4. 모바일 반응형 (768px 이하) */
         /* ========================================= */
-        @media screen and (max-width: 768px) {
+        @media (max-width: 768px) {
             body {
                 font-size: 16px;
             }
 
             .header-inner {
-                height: auto;
-                padding: 14px 20px;
-                flex-direction: column;
-                gap: 10px;
+                height: 60px;
+                padding: 0 16px;
             }
 
-            header .logo {
-                font-size: 24px;
+            .logo {
+                font-size: 20px;
             }
 
-            header .nav-links {
-                gap: 18px;
+            nav {
+                gap: 16px;
             }
 
-            header .menu-item {
-                font-size: 16px;
+            nav a {
+                font-size: 14px;
             }
 
             .main-container {
@@ -328,10 +332,10 @@
     <header>
         <div class="header-inner">
             <a href="index.html" class="logo">지감모</a>
-            <nav class="nav-links" aria-label="주요 메뉴">
-                <a href="01.html" class="menu-item active">지감모 소개</a>
-                <a href="02.html" class="menu-item">활동 내역</a>
-                <a href="03.html" class="menu-item">후원 안내</a>
+            <nav aria-label="주요 메뉴">
+                <a href="01.html" class="active">지감모 소개</a>
+                <a href="02.html">활동 내역</a>
+                <a href="03.html">후원 안내</a>
             </nav>
         </div>
     </header>
