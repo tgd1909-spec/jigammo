@@ -108,13 +108,75 @@
         }
 
         /* =========================================
-           3. 메인 히어로 배너 & CTA 버튼
+           3. 대표 이미지 자동 페이드 슬라이드 (1순위: 맨 위)
+           ========================================= */
+        .slider-container {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 10; /* PC 기준 세로 높이 확보로 인물 잘림 최소화 */
+            margin-top: 24px; /* 헤더 바로 아래 적당한 여백 */
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+            background-color: #FFE8D6;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 20%; /* 초점을 위쪽으로 올려 인물 얼굴 잘림 방지 */
+            opacity: 0;
+            transition: opacity 1s ease-in-out; /* 1초 동안 부드럽게 전환 */
+            pointer-events: none;
+        }
+
+        .slide.active {
+            opacity: 1;
+            z-index: 1;
+        }
+
+        .slider-dots {
+            position: absolute;
+            bottom: 14px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 6px 12px;
+            background-color: rgba(0, 0, 0, 0.28);
+            border-radius: 20px;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            padding: 0;
+            border: none;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.6);
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        .dot.active {
+            background-color: #FFD166;
+            transform: scale(1.25);
+        }
+
+        /* =========================================
+           4. 메인 히어로 배너 & CTA 버튼 (2순위)
            ========================================= */
         .hero {
             background-color: #FFE8D6;
             text-align: center;
-            padding: 60px 24px;
-            margin-top: 36px;
+            padding: 56px 24px;
+            margin-top: 32px;
             border-radius: 20px;
             box-shadow: 0 4px 15px rgba(255, 159, 28, 0.1);
         }
@@ -184,68 +246,7 @@
         }
 
         /* =========================================
-           4. 대표 이미지 자동 페이드 슬라이드 (4장)
-           ========================================= */
-        .slider-container {
-            position: relative;
-            width: 100%;
-            height: 360px;
-            margin-top: 40px;
-            border-radius: 15px;
-            overflow: hidden;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
-            background-color: #FFE8D6;
-        }
-
-        .slide {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            opacity: 0;
-            transition: opacity 1s ease-in-out; /* 1초 동안 부드럽게 전환 */
-            pointer-events: none;
-        }
-
-        .slide.active {
-            opacity: 1;
-            z-index: 1;
-        }
-
-        .slider-dots {
-            position: absolute;
-            bottom: 14px;
-            left: 50%;
-            transform: translateX(-50%);
-            z-index: 2;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding: 6px 12px;
-            background-color: rgba(0, 0, 0, 0.28);
-            border-radius: 20px;
-        }
-
-        .dot {
-            width: 10px;
-            height: 10px;
-            padding: 0;
-            border: none;
-            border-radius: 50%;
-            background-color: rgba(255, 255, 255, 0.6);
-            cursor: pointer;
-            transition: background-color 0.3s ease, transform 0.3s ease;
-        }
-
-        .dot.active {
-            background-color: #FFD166;
-            transform: scale(1.25);
-        }
-
-        /* =========================================
-           5. 2x2 주요 활동 카드
+           5. 2x2 주요 활동 카드 (3순위)
            ========================================= */
         .activity-section {
             margin-top: 56px;
@@ -388,6 +389,11 @@
                 font-size: 14px;
             }
 
+            .slider-container {
+                aspect-ratio: 4 / 3; /* 모바일 화면에서는 4:3 비율로 사진 잘림 방지 */
+                margin-top: 16px;
+            }
+
             .hero {
                 padding: 40px 18px;
                 margin-top: 24px;
@@ -414,11 +420,6 @@
                 width: 100%;
                 max-width: 260px;
                 text-align: center;
-            }
-
-            .slider-container {
-                height: 220px;
-                margin-top: 28px;
             }
 
             .activity-section {
@@ -465,22 +466,13 @@
     <!-- 메인 콘텐츠 -->
     <main class="container">
 
-        <!-- 히어로 배너 -->
-        <section class="hero">
-            <img src="logo.jpg" alt="지감모 공식 로고" class="official-logo">
-            <h2>살기 좋은 감천을 만드는 우리들의 이야기</h2>
-            <p>감천2동의 발전을 위해 따뜻한 이웃들이 모였습니다.<br>
-            함께 소통하고 봉사하며 더 나은 마을을 만들어갑니다.</p>
-
-            <!-- 바로가기 CTA 버튼 -->
-            <div class="cta-group">
-                <a href="02.html" class="cta-btn cta-primary">활동 내역 보러가기</a>
-                <a href="03.html" class="cta-btn cta-outline">참여 및 후원 안내</a>
-            </div>
-        </section>
-
-        <!-- 대표 이미지 자동 페이드 슬라이드 (총 4장) -->
-        <!-- 깃허브 저장소에 slide1.jpg, slide2.jpg, slide3.jpg, slide4.jpg 파일을 올리면 바로 표시됩니다 -->
+        <!-- 1순위: 대표 이미지 자동 페이드 슬라이드 (총 4장) -->
+        <!-- [개별 사진 구도 미세 조정 방법]
+             기본값은 위쪽 20%(center 20%)로 맞춰져 있습니다.
+             특정 사진의 머리가 아직 잘리거나 너무 위로 올라가 보이면,
+             해당 <img> 태그 안에 style="object-position: center 15%;" 처럼 숫자를 바꿔 넣어주세요.
+             (0%에 가까울수록 맨 위쪽이 보이고, 50%는 정중앙, 100%는 맨 아래쪽이 보입니다.)
+             예시: <img src="slide1.jpg" alt="지감모 활동 사진 1" class="slide active" style="object-position: center 15%;"> -->
         <section class="slider-container" id="activitySlider" aria-label="지감모 활동 사진 슬라이드">
             <img src="slide1.jpg" alt="지감모 활동 사진 1" class="slide active">
             <img src="slide2.jpg" alt="지감모 활동 사진 2" class="slide">
@@ -496,7 +488,21 @@
             </div>
         </section>
 
-        <!-- 2x2 주요 활동 카드 -->
+        <!-- 2순위: 히어로 배너 (로고 + 소개 문구 + CTA 버튼 2개) -->
+        <section class="hero">
+            <img src="logo.jpg" alt="지감모 공식 로고" class="official-logo">
+            <h2>살기 좋은 감천을 만드는 우리들의 이야기</h2>
+            <p>감천2동의 발전을 위해 따뜻한 이웃들이 모였습니다.<br>
+            함께 소통하고 봉사하며 더 나은 마을을 만들어갑니다.</p>
+
+            <!-- 바로가기 CTA 버튼 -->
+            <div class="cta-group">
+                <a href="02.html" class="cta-btn cta-primary">활동 내역 보러가기</a>
+                <a href="03.html" class="cta-btn cta-outline">참여 및 후원 안내</a>
+            </div>
+        </section>
+
+        <!-- 3순위: 2x2 주요 활동 카드 -->
         <section class="activity-section">
             <h3>우리는 이런 활동을 합니다</h3>
             <div class="activity-grid">
