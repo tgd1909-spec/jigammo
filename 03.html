@@ -26,6 +26,17 @@
             font-family: 'Gowun Dodum', sans-serif;
             color: #333333;
             line-height: 1.6;
+            word-break: keep-all;
+            overflow-wrap: break-word;
+        }
+
+        /* 모바일 / PC 전용 줄바꿈 제어 */
+        .mobile-br {
+            display: none;
+        }
+
+        .pc-br {
+            display: inline;
         }
 
         /* 2. 공통 상단 헤더 (전 페이지 100% 통일 규격) */
@@ -106,6 +117,7 @@
             margin: 0 0 12px 0;
             font-size: 32px;
             font-weight: bold;
+            text-wrap: balance;
         }
 
         .page-subtitle {
@@ -114,6 +126,7 @@
             font-size: 17px;
             margin: 0 0 28px 0;
             word-break: keep-all;
+            text-wrap: balance;
         }
 
         /* 4. 안내 박스 */
@@ -137,6 +150,7 @@
             line-height: 1.75;
             margin: 0;
             word-break: keep-all;
+            text-wrap: pretty;
             color: #333333;
         }
 
@@ -156,6 +170,7 @@
 
         .principle-list li {
             margin-bottom: 8px;
+            text-wrap: pretty;
         }
 
         .principle-list li:last-child {
@@ -230,6 +245,7 @@
             color: #D35400;
             font-size: 22px;
             margin: 0 0 10px 0;
+            text-wrap: balance;
         }
 
         .inquiry-box p {
@@ -238,6 +254,7 @@
             color: #444444;
             margin: 0 0 22px 0;
             word-break: keep-all;
+            text-wrap: balance;
         }
 
         /* 공식 네이버 카페 둥근 강조 버튼 */
@@ -432,6 +449,16 @@
                 padding: 14px 18px;
             }
         }
+
+        @media (max-width: 640px) {
+            .mobile-br {
+                display: inline;
+            }
+
+            .pc-br {
+                display: none;
+            }
+        }
     </style>
 </head>
 <body>
@@ -466,8 +493,8 @@
         <section class="info-box">
             <h2>💰 회비 안내</h2>
             <p>
-                누구나 부담 없이 마음을 나눌 수 있도록 회비를 정했습니다.<br>
-                회비는 <span class="highlight">매달 5,000원</span>이며, <span class="highlight">1년치를 한 번에 납부하시면 50,000원</span>입니다.
+                누구나 부담 없이 마음을 나눌 수 있도록<br class="mobile-br"> 회비를 정했습니다.<br>
+                회비는 <span class="highlight">매달 5,000원</span>이며,<br class="mobile-br"> <span class="highlight">1년치를 한 번에 납부하시면 50,000원</span>입니다.
             </p>
 
             <div class="account-box">
@@ -495,7 +522,7 @@
         <section class="inquiry-box">
             <h2>🤝 지감모와 함께하고 싶으신가요?</h2>
             <p>
-                감천2동 주민 가입 신청이나 활동 후기·회의록 확인, 후원 문의는<br>
+                감천2동 주민 가입 신청이나 활동 후기·회의록 확인, 후원 문의는<br class="pc-br">
                 아래 버튼을 통해 편하게 확인하고 참여하실 수 있습니다.
             </p>
             <div class="cafe-btn-wrap">
@@ -521,7 +548,7 @@
         let toastTimer;
 
         function copyAccount() {
-    const accountNumber = "카카오뱅크 7942 228 4328";
+            const accountNumber = "카카오뱅크 7942 228 4328";
 
             if (navigator.clipboard && window.isSecureContext) {
                 navigator.clipboard.writeText(accountNumber)
