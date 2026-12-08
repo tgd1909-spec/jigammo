@@ -31,6 +31,7 @@
             font-size: 17px;
             line-height: 1.75;
             word-break: keep-all;
+            overflow-wrap: break-word;
         }
 
         strong {
@@ -176,6 +177,7 @@
             margin: 0 0 10px;
             font-size: 32px;
             line-height: 1.4;
+            text-wrap: balance;
         }
 
         .subtitle {
@@ -184,6 +186,7 @@
             font-weight: bold;
             margin: 0 0 44px;
             font-size: 18px;
+            text-wrap: balance;
         }
 
         h2 {
@@ -200,6 +203,7 @@
             line-height: 1.75;
             color: #333333;
             margin: 0 0 18px;
+            text-wrap: pretty;
         }
 
         /* 주요 사업 목록 */
@@ -216,6 +220,7 @@
             font-size: 17px;
             line-height: 1.75;
             color: #333333;
+            text-wrap: pretty;
         }
 
         .activity-list li::before {
@@ -249,6 +254,7 @@
             font-size: 19px;
             display: block;
             margin-bottom: 12px;
+            text-wrap: balance;
         }
 
         .value-box p {
@@ -256,6 +262,7 @@
             line-height: 1.75;
             margin: 0;
             color: #333333;
+            text-wrap: balance;
         }
 
         /* ========================================= */
@@ -359,6 +366,19 @@
             .values-container {
                 grid-template-columns: 1fr;
                 gap: 16px;
+            }
+        }
+
+        /* ========================================= */
+        /* 5. 작은 모바일 화면 여백 미세 조정 (640px 이하) */
+        /* ========================================= */
+        @media (max-width: 640px) {
+            .content-box {
+                padding: 28px 22px;
+            }
+
+            .value-box {
+                padding: 24px 22px;
             }
         }
     </style>
