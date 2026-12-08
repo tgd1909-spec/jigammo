@@ -231,6 +231,25 @@
             transform: scale(0.97);
         }
 
+        /* 회비 계좌 법적 안내 문구 */
+        .account-notice {
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px solid rgba(211, 84, 0, 0.15);
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .info-box .account-notice p {
+            font-size: 14.5px;
+            line-height: 1.65;
+            color: #6E5849;
+            margin: 0;
+            word-break: keep-all;
+            text-wrap: pretty;
+        }
+
         /* 5. 하단 가입·후원 문의 박스 */
         .inquiry-box {
             background-color: #FDFBF7;
@@ -317,6 +336,18 @@
 
         .inquiry-btn.secondary:hover {
             background-color: #FFE8D6;
+        }
+
+        /* 개인정보 수집·파기 안내 문구 */
+        .inquiry-box p.privacy-notice {
+            margin: 22px 0 0 0;
+            padding-top: 16px;
+            border-top: 1px dashed #E5D5C5;
+            font-size: 14px;
+            line-height: 1.65;
+            color: #777777;
+            word-break: keep-all;
+            text-wrap: balance;
         }
 
         /* 6. 공통 푸터 (전 페이지 100% 통일 심플 규격) */
@@ -409,6 +440,10 @@
                 font-size: 16px;
             }
 
+            .info-box .account-notice p {
+                font-size: 14px;
+            }
+
             .account-box {
                 flex-direction: column;
                 align-items: stretch;
@@ -429,6 +464,10 @@
             .cafe-btn {
                 font-size: 15px;
                 padding: 14px 18px;
+            }
+
+            .inquiry-box p.privacy-notice {
+                font-size: 13.5px;
             }
         }
 
@@ -486,6 +525,11 @@
                 </div>
                 <button type="button" class="copy-btn" onclick="copyAccount()">계좌번호 복사</button>
             </div>
+
+            <div class="account-notice">
+                <p>※ 위 모임통장은 가입이 완료된 지감모 정회원의 회비 납부 전용 계좌입니다.</p>
+                <p>※ 지감모는 감천2동 주민들이 자발적으로 운영하는 비영리 임의단체로, 법령상 세액공제용 기부금영수증 발급이 어려운 점 양해 부탁드립니다. 물품 나눔이나 외부 후원 참여는 아래 문의하기(구글폼)로 먼저 연락해 주세요.</p>
+            </div>
         </section>
 
         <!-- 3. 후원 원칙 -->
@@ -514,6 +558,7 @@
                 <a href="https://cafe.naver.com/gamsamos2" target="_blank" rel="noopener noreferrer" class="inquiry-btn">☕ 지감모 네이버 카페 바로가기 (활동 후기 · 회의록)</a>
                 <a href="02.html" class="inquiry-btn secondary">지난 활동 내역 보기</a>
             </div>
+            <p class="privacy-notice">🔒 문의 접수 시 입력하신 개인정보(성함·연락처)는 가입 및 문의 응대 목적으로만 사용되며, 문의 처리 완료 후 1년 이내 안전하게 파기됩니다.</p>
         </section>
     </main>
 
