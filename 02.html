@@ -27,6 +27,8 @@
             margin: 0;
             font-family: 'Gowun Dodum', sans-serif;
             color: #333333;
+            word-break: keep-all;
+            overflow-wrap: break-word;
         }
 
         header {
@@ -104,6 +106,7 @@
             margin-top: 40px;
             margin-bottom: 16px;
             font-size: 32px;
+            text-wrap: balance;
         }
 
         .info-box {
@@ -116,6 +119,13 @@
             text-align: center;
             font-size: 18px;
             line-height: 1.5;
+            word-break: keep-all;
+            overflow-wrap: break-word;
+            text-wrap: balance;
+        }
+
+        .mobile-br {
+            display: none;
         }
 
         /* 네이버 카페 바로가기 버튼 */
@@ -282,6 +292,7 @@
             font-size: 19px;
             line-height: 1.35;
             word-break: keep-all;
+            text-wrap: balance;
         }
 
         .gallery-text p {
@@ -290,6 +301,7 @@
             color: #555555;
             line-height: 1.5;
             word-break: keep-all;
+            text-wrap: balance;
         }
 
         /* =========================================
@@ -363,6 +375,7 @@
             margin: 0;
             line-height: 1.35;
             word-break: keep-all;
+            text-wrap: balance;
         }
 
         /* 슬라이드 영역 */
@@ -440,6 +453,7 @@
             margin: 0;
             white-space: pre-line; /* 상세 글 줄바꿈 지원 */
             word-break: keep-all;
+            text-wrap: pretty;
         }
 
         /* =========================================
@@ -480,7 +494,7 @@
         }
 
         /* =========================================
-           7. 모바일 반응형 (768px 이하)
+           7. 모바일 반응형 (768px 이하 / 640px 이하)
            ========================================= */
         @media (max-width: 768px) {
             .header-inner {
@@ -523,6 +537,22 @@
                 font-size: 18px;
             }
         }
+
+        @media (max-width: 640px) {
+            h1 {
+                font-size: 26px;
+                margin-top: 32px;
+            }
+
+            .info-box {
+                font-size: 16px;
+                padding: 16px 14px;
+            }
+
+            .mobile-br {
+                display: inline;
+            }
+        }
     </style>
 </head>
 <body>
@@ -546,7 +576,7 @@
         <h1>지감모 따뜻한 활동 기록</h1>
 
         <div class="info-box">
-            지성이면 감천, 마음이 모이는 곳! 지감모의 따뜻한 나눔 활동을 사진으로 만나보세요.
+            지성이면 감천, 마음이 모이는 곳!<br class="mobile-br"> 지감모의 따뜻한 나눔 활동을 사진으로 만나보세요.
         </div>
 
         <!-- 네이버 카페 바로가기 버튼 -->
